@@ -1,0 +1,244 @@
+{
+  "_note": "Пример, цифры выдуманы",
+  "returned_count": 8,
+  "products": [
+    {
+      "id": "999999810001",
+      "title": "Органайзер для косметики акриловый 3 ящика прозрачный",
+      "url": "https://www.ozon.ru/product/999999810001/",
+      "availability": "in_stock",
+      "special_price": 990,
+      "old_price": 1980,
+      "price_is_from": false,
+      "stock": 140,
+      "stock_precision": "approximate",
+      "delivery": [
+        {
+          "text": "Завтра",
+          "date": "2026-11-24"
+        }
+      ],
+      "adult": false,
+      "rating": 4.9,
+      "family_review_count": 3120,
+      "family_review_count_precision": "exact",
+      "matches_query": true,
+      "unknown": {
+        "price": "not_loaded",
+        "special_price_for": "not_loaded",
+        "brand": "not_loaded"
+      },
+      "position": 1
+    },
+    {
+      "id": "999999810002",
+      "title": "Органайзер для косметики, 3 ящика, акрил",
+      "url": "https://www.ozon.ru/product/999999810002/",
+      "availability": "in_stock",
+      "special_price": 1090,
+      "old_price": 2180,
+      "price_is_from": false,
+      "stock": 37,
+      "stock_precision": "approximate",
+      "delivery": [
+        {
+          "text": "Завтра",
+          "date": "2026-11-24"
+        }
+      ],
+      "adult": false,
+      "rating": 4.8,
+      "family_review_count": 880,
+      "family_review_count_precision": "exact",
+      "matches_query": true,
+      "unknown": {
+        "price": "not_loaded",
+        "special_price_for": "not_loaded",
+        "brand": "not_loaded"
+      },
+      "position": 2
+    },
+    {
+      "id": "999999810003",
+      "title": "Подставка для кистей вращающаяся",
+      "url": "https://www.ozon.ru/product/999999810003/",
+      "availability": "in_stock",
+      "special_price": 540,
+      "old_price": 1080,
+      "price_is_from": false,
+      "stock": 66,
+      "stock_precision": "approximate",
+      "delivery": [
+        {
+          "text": "Завтра",
+          "date": "2026-11-24"
+        }
+      ],
+      "adult": false,
+      "rating": 4.7,
+      "family_review_count": 410,
+      "family_review_count_precision": "exact",
+      "matches_query": true,
+      "unknown": {
+        "price": "not_loaded",
+        "special_price_for": "not_loaded",
+        "brand": "not_loaded"
+      },
+      "position": 3
+    },
+    {
+      "id": "999999810004",
+      "title": "Органайзер акриловый для косметики 3 секции с ящиками",
+      "url": "https://www.ozon.ru/product/999999810004/",
+      "availability": "in_stock",
+      "special_price": 1050,
+      "old_price": 2100,
+      "price_is_from": false,
+      "stock": 210,
+      "stock_precision": "approximate",
+      "delivery": [
+        {
+          "text": "Завтра",
+          "date": "2026-11-24"
+        }
+      ],
+      "adult": false,
+      "rating": 4.7,
+      "family_review_count": 1502,
+      "family_review_count_precision": "exact",
+      "matches_query": true,
+      "unknown": {
+        "price": "not_loaded",
+        "special_price_for": "not_loaded",
+        "brand": "not_loaded"
+      },
+      "position": 4
+    },
+    {
+      "id": "999999810006",
+      "title": "Органайзер для косметики акриловый 3 ящика, матовый",
+      "url": "https://www.ozon.ru/product/999999810006/",
+      "availability": "in_stock",
+      "special_price": 1310,
+      "old_price": 2620,
+      "price_is_from": false,
+      "stock": 18,
+      "stock_precision": "approximate",
+      "delivery": [
+        {
+          "text": "Завтра",
+          "date": "2026-11-24"
+        }
+      ],
+      "adult": false,
+      "rating": 4.8,
+      "family_review_count": 350,
+      "family_review_count_precision": "exact",
+      "matches_query": true,
+      "unknown": {
+        "price": "not_loaded",
+        "special_price_for": "not_loaded",
+        "brand": "not_loaded"
+      },
+      "position": 5
+    },
+    {
+      "id": "999999800001",
+      "title": "Органайзер для косметики акриловый, 3 ящика",
+      "url": "https://www.ozon.ru/product/999999800001/",
+      "availability": "in_stock",
+      "special_price": 1190,
+      "old_price": 2380,
+      "price_is_from": false,
+      "stock": 900,
+      "stock_precision": "approximate",
+      "delivery": [
+        {
+          "text": "Завтра",
+          "date": "2026-11-24"
+        }
+      ],
+      "adult": false,
+      "rating": 4.8,
+      "family_review_count": 640,
+      "family_review_count_precision": "exact",
+      "matches_query": true,
+      "unknown": {
+        "price": "not_loaded",
+        "special_price_for": "not_loaded",
+        "brand": "not_loaded"
+      },
+      "position": 6
+    },
+    {
+      "id": "999999810008",
+      "title": "Органайзер для косметики 3 ящика, усиленный",
+      "url": "https://www.ozon.ru/product/999999810008/",
+      "availability": "in_stock",
+      "special_price": 1150,
+      "old_price": 2300,
+      "price_is_from": false,
+      "stock": 52,
+      "stock_precision": "approximate",
+      "delivery": [
+        {
+          "text": "Завтра",
+          "date": "2026-11-24"
+        }
+      ],
+      "adult": false,
+      "rating": 4.6,
+      "family_review_count": 190,
+      "family_review_count_precision": "exact",
+      "matches_query": true,
+      "unknown": {
+        "price": "not_loaded",
+        "special_price_for": "not_loaded",
+        "brand": "not_loaded"
+      },
+      "position": 7
+    },
+    {
+      "id": "999999810005",
+      "title": "Сумка-косметичка дорожная",
+      "url": "https://www.ozon.ru/product/999999810005/",
+      "availability": "in_stock",
+      "special_price": 890,
+      "old_price": 1780,
+      "price_is_from": false,
+      "stock": 95,
+      "stock_precision": "approximate",
+      "delivery": [
+        {
+          "text": "Завтра",
+          "date": "2026-11-24"
+        }
+      ],
+      "adult": false,
+      "rating": 4.6,
+      "family_review_count": 230,
+      "family_review_count_precision": "exact",
+      "matches_query": false,
+      "unknown": {
+        "price": "not_loaded",
+        "special_price_for": "not_loaded",
+        "brand": "not_loaded"
+      },
+      "position": null
+    }
+  ],
+  "products_complete": true,
+  "corrected_query": null,
+  "next_cursor": null,
+  "unknown": {
+    "total": "not_shown"
+  },
+  "meta": {
+    "marketplace": "ozon",
+    "region": "Moscow",
+    "currency": "RUB",
+    "fetched_at": "2026-11-23T07:00:00Z",
+    "credits_charged": 1,
+    "credits_remaining": 999
+  }
+}

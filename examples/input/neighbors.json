@@ -1,0 +1,365 @@
+{
+  "_note": "Пример, цифры выдуманы",
+  "returned_count": 9,
+  "products": [
+    {
+      "id": "999999910001",
+      "title": "Плед вязаный 150×200 см крупная вязка",
+      "url": "https://www.wildberries.ru/catalog/999999910001/detail.aspx",
+      "label": "",
+      "options": [],
+      "availability": "in_stock",
+      "price": 1590,
+      "special_price": 1542,
+      "special_price_for": "wb_wallet",
+      "old_price": 3180,
+      "price_is_from": false,
+      "stock": 143,
+      "stock_precision": "at_least",
+      "delivery": [
+        {
+          "hours": 40,
+          "fee": 0
+        }
+      ],
+      "ships_from": "RU",
+      "adult": false,
+      "rating": 4.9,
+      "review_count": 2140,
+      "review_count_precision": "exact",
+      "brand": {
+        "id": "900",
+        "name": "Бренд А"
+      },
+      "seller": {
+        "id": "001",
+        "name": "Продавец А",
+        "rating": 4.8
+      },
+      "sponsored": false,
+      "matches_query": true,
+      "position": 1
+    },
+    {
+      "id": "999999910002",
+      "title": "Плед вязаный 150×200 см с кистями",
+      "url": "https://www.wildberries.ru/catalog/999999910002/detail.aspx",
+      "label": "",
+      "options": [],
+      "availability": "in_stock",
+      "price": 1790,
+      "special_price": 1736,
+      "special_price_for": "wb_wallet",
+      "old_price": 3580,
+      "price_is_from": false,
+      "stock": 17,
+      "stock_precision": "exact",
+      "delivery": [
+        {
+          "hours": 40,
+          "fee": 0
+        }
+      ],
+      "ships_from": "RU",
+      "adult": false,
+      "rating": 4.8,
+      "review_count": 860,
+      "review_count_precision": "exact",
+      "brand": {
+        "id": "901",
+        "name": "Бренд Б"
+      },
+      "seller": {
+        "id": "002",
+        "name": "Продавец Б",
+        "rating": 4.8
+      },
+      "sponsored": true,
+      "matches_query": true,
+      "position": 2
+    },
+    {
+      "id": "999999910003",
+      "title": "Плед детский вязаный 90×100 см",
+      "url": "https://www.wildberries.ru/catalog/999999910003/detail.aspx",
+      "label": "",
+      "options": [],
+      "availability": "in_stock",
+      "price": 890,
+      "special_price": 863,
+      "special_price_for": "wb_wallet",
+      "old_price": 1780,
+      "price_is_from": false,
+      "stock": 66,
+      "stock_precision": "at_least",
+      "delivery": [
+        {
+          "hours": 40,
+          "fee": 0
+        }
+      ],
+      "ships_from": "RU",
+      "adult": false,
+      "rating": 4.8,
+      "review_count": 512,
+      "review_count_precision": "exact",
+      "brand": {
+        "id": "902",
+        "name": "Бренд В"
+      },
+      "seller": {
+        "id": "003",
+        "name": "Продавец В",
+        "rating": 4.8
+      },
+      "sponsored": false,
+      "matches_query": true,
+      "position": 3
+    },
+    {
+      "id": "999999910004",
+      "title": "Плед вязаный 150×200 см",
+      "url": "https://www.wildberries.ru/catalog/999999910004/detail.aspx",
+      "label": "",
+      "options": [],
+      "availability": "in_stock",
+      "price": 1650,
+      "special_price": 1600,
+      "special_price_for": "wb_wallet",
+      "old_price": 3300,
+      "price_is_from": false,
+      "stock": 88,
+      "stock_precision": "at_least",
+      "delivery": [
+        {
+          "hours": 40,
+          "fee": 0
+        }
+      ],
+      "ships_from": "RU",
+      "adult": false,
+      "rating": 4.7,
+      "review_count": 1322,
+      "review_count_precision": "exact",
+      "brand": {
+        "id": "903",
+        "name": "Бренд Г"
+      },
+      "seller": {
+        "id": "004",
+        "name": "Продавец Г",
+        "rating": 4.8
+      },
+      "sponsored": false,
+      "matches_query": true,
+      "position": 4
+    },
+    {
+      "id": "999999910005",
+      "title": "Чехол на диван вязаный",
+      "url": "https://www.wildberries.ru/catalog/999999910005/detail.aspx",
+      "label": "",
+      "options": [],
+      "availability": "in_stock",
+      "price": 2990,
+      "special_price": 2900,
+      "special_price_for": "wb_wallet",
+      "old_price": 5980,
+      "price_is_from": false,
+      "stock": 40,
+      "stock_precision": "at_least",
+      "delivery": [
+        {
+          "hours": 40,
+          "fee": 0
+        }
+      ],
+      "ships_from": "RU",
+      "adult": false,
+      "rating": 4.6,
+      "review_count": 97,
+      "review_count_precision": "exact",
+      "brand": {
+        "id": "904",
+        "name": "Бренд Д"
+      },
+      "seller": {
+        "id": "005",
+        "name": "Продавец Д",
+        "rating": 4.8
+      },
+      "sponsored": false,
+      "matches_query": true,
+      "position": 5
+    },
+    {
+      "id": "999999910006",
+      "title": "Плед вязаный хлопок 150×200 см",
+      "url": "https://www.wildberries.ru/catalog/999999910006/detail.aspx",
+      "label": "",
+      "options": [],
+      "availability": "in_stock",
+      "price": 2150,
+      "special_price": 2086,
+      "special_price_for": "wb_wallet",
+      "old_price": 4300,
+      "price_is_from": false,
+      "stock": 54,
+      "stock_precision": "at_least",
+      "delivery": [
+        {
+          "hours": 40,
+          "fee": 0
+        }
+      ],
+      "ships_from": "RU",
+      "adult": false,
+      "rating": 4.8,
+      "review_count": 430,
+      "review_count_precision": "exact",
+      "brand": {
+        "id": "905",
+        "name": "Бренд Е"
+      },
+      "seller": {
+        "id": "006",
+        "name": "Продавец Е",
+        "rating": 4.8
+      },
+      "sponsored": false,
+      "matches_query": true,
+      "position": 6
+    },
+    {
+      "id": "999999910007",
+      "title": "Плед вязаный 150×200 см косы",
+      "url": "https://www.wildberries.ru/catalog/999999910007/detail.aspx",
+      "label": "",
+      "options": [],
+      "availability": "in_stock",
+      "price": 1990,
+      "special_price": 1930,
+      "special_price_for": "wb_wallet",
+      "old_price": 3980,
+      "price_is_from": false,
+      "stock": 9,
+      "stock_precision": "exact",
+      "delivery": [
+        {
+          "hours": 40,
+          "fee": 0
+        }
+      ],
+      "ships_from": "RU",
+      "adult": false,
+      "rating": 4.6,
+      "review_count": 205,
+      "review_count_precision": "exact",
+      "brand": {
+        "id": "906",
+        "name": "Бренд Ж"
+      },
+      "seller": {
+        "id": "007",
+        "name": "Продавец Ж",
+        "rating": 4.8
+      },
+      "sponsored": false,
+      "matches_query": true,
+      "position": 7
+    },
+    {
+      "id": "999999900001",
+      "title": "Плед вязаный 150×200 см",
+      "url": "https://www.wildberries.ru/catalog/999999900001/detail.aspx",
+      "label": "",
+      "options": [],
+      "availability": "in_stock",
+      "price": 2040,
+      "special_price": 1979,
+      "special_price_for": "wb_wallet",
+      "old_price": 4080,
+      "price_is_from": false,
+      "stock": 120,
+      "stock_precision": "at_least",
+      "delivery": [
+        {
+          "hours": 40,
+          "fee": 0
+        }
+      ],
+      "ships_from": "RU",
+      "adult": false,
+      "rating": 4.8,
+      "review_count": 734,
+      "review_count_precision": "exact",
+      "brand": {
+        "id": "908",
+        "name": "Учебный бренд"
+      },
+      "seller": {
+        "id": "999",
+        "name": "Учебный магазин",
+        "rating": 4.8
+      },
+      "sponsored": false,
+      "matches_query": true,
+      "position": 9
+    },
+    {
+      "id": "999999910010",
+      "title": "Плед вязаный 200×220 см",
+      "url": "https://www.wildberries.ru/catalog/999999910010/detail.aspx",
+      "label": "",
+      "options": [],
+      "availability": "in_stock",
+      "price": 2890,
+      "special_price": 2803,
+      "special_price_for": "wb_wallet",
+      "old_price": 5780,
+      "price_is_from": false,
+      "stock": 35,
+      "stock_precision": "at_least",
+      "delivery": [
+        {
+          "hours": 40,
+          "fee": 0
+        }
+      ],
+      "ships_from": "RU",
+      "adult": false,
+      "rating": 4.9,
+      "review_count": 318,
+      "review_count_precision": "exact",
+      "brand": {
+        "id": "909",
+        "name": "Бренд З"
+      },
+      "seller": {
+        "id": "010",
+        "name": "Продавец З",
+        "rating": 4.8
+      },
+      "sponsored": false,
+      "matches_query": true,
+      "position": 10
+    }
+  ],
+  "products_complete": false,
+  "incomplete_reason": "failed",
+  "total": 10,
+  "total_precision": "exact",
+  "corrected_query": null,
+  "next_cursor": null,
+  "unknown": {
+    "condition": "not_shown"
+  },
+  "meta": {
+    "marketplace": "wb",
+    "region": "Moscow",
+    "currency": "RUB",
+    "fetched_at": "2026-11-23T07:00:00Z",
+    "credits_charged": 1,
+    "credits_remaining": 999
+  }
+}

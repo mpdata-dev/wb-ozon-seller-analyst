@@ -1,0 +1,95 @@
+{
+  "_note": "Пример, цифры выдуманы",
+  "cursor": "",
+  "total_items": 4,
+  "items": [
+    {
+      "offer_id": "ORG-3",
+      "product_id": 7000,
+      "price": {
+        "price": 1290,
+        "marketing_seller_price": 1290,
+        "old_price": 2580,
+        "min_price": 0,
+        "currency_code": "RUB",
+        "auto_action_enabled": false,
+        "auto_add_to_ozon_actions_list_enabled": false
+      },
+      "marketing_actions": {
+        "actions": [],
+        "current_period_from": null,
+        "current_period_to": null,
+        "ozon_actions_exist": false
+      },
+      "price_indexes": {
+        "color_index": "WITHOUT_INDEX"
+      }
+    },
+    {
+      "offer_id": "KOR-2",
+      "product_id": 7001,
+      "price": {
+        "price": 690,
+        "marketing_seller_price": 690,
+        "old_price": 1380,
+        "min_price": 0,
+        "currency_code": "RUB",
+        "auto_action_enabled": false,
+        "auto_add_to_ozon_actions_list_enabled": false
+      },
+      "marketing_actions": {
+        "actions": [],
+        "current_period_from": null,
+        "current_period_to": null,
+        "ozon_actions_exist": false
+      },
+      "price_indexes": {
+        "color_index": "WITHOUT_INDEX"
+      }
+    },
+    {
+      "offer_id": "VSH-10",
+      "product_id": 7002,
+      "price": {
+        "price": 590,
+        "marketing_seller_price": 590,
+        "old_price": 1180,
+        "min_price": 0,
+        "currency_code": "RUB",
+        "auto_action_enabled": false,
+        "auto_add_to_ozon_actions_list_enabled": false
+      },
+      "marketing_actions": {
+        "actions": [],
+        "current_period_from": null,
+        "current_period_to": null,
+        "ozon_actions_exist": false
+      },
+      "price_indexes": {
+        "color_index": "WITHOUT_INDEX"
+      }
+    },
+    {
+      "offer_id": "KRB-2",
+      "product_id": 7003,
+      "price": {
+        "price": 450,
+        "marketing_seller_price": 450,
+        "old_price": 900,
+        "min_price": 0,
+        "currency_code": "RUB",
+        "auto_action_enabled": false,
+        "auto_add_to_ozon_actions_list_enabled": false
+      },
+      "marketing_actions": {
+        "actions": [],
+        "current_period_from": null,
+        "current_period_to": null,
+        "ozon_actions_exist": false
+      },
+      "price_indexes": {
+        "color_index": "WITHOUT_INDEX"
+      }
+    }
+  ]
+}

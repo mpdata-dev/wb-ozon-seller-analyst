@@ -1,0 +1,159 @@
+{
+  "_note": "Пример, цифры выдуманы",
+  "rows": [
+    {
+      "id": "88000001",
+      "title": "Органайзер, поиск",
+      "date": "2026-11-09",
+      "views": "2268",
+      "clicks": "108",
+      "moneySpent": "648,00",
+      "avgBid": "6,00",
+      "orders": "9",
+      "ordersMoney": "11610,00"
+    },
+    {
+      "id": "88000001",
+      "title": "Органайзер, поиск",
+      "date": "2026-11-10",
+      "views": "2352",
+      "clicks": "112",
+      "moneySpent": "672,00",
+      "avgBid": "6,00",
+      "orders": "9",
+      "ordersMoney": "11610,00"
+    },
+    {
+      "id": "88000001",
+      "title": "Органайзер, поиск",
+      "date": "2026-11-11",
+      "views": "2310",
+      "clicks": "110",
+      "moneySpent": "660,00",
+      "avgBid": "6,00",
+      "orders": "9",
+      "ordersMoney": "11610,00"
+    },
+    {
+      "id": "88000001",
+      "title": "Органайзер, поиск",
+      "date": "2026-11-12",
+      "views": "2289",
+      "clicks": "109",
+      "moneySpent": "654,00",
+      "avgBid": "6,00",
+      "orders": "9",
+      "ordersMoney": "11610,00"
+    },
+    {
+      "id": "88000001",
+      "title": "Органайзер, поиск",
+      "date": "2026-11-13",
+      "views": "2331",
+      "clicks": "111",
+      "moneySpent": "666,00",
+      "avgBid": "6,00",
+      "orders": "9",
+      "ordersMoney": "11610,00"
+    },
+    {
+      "id": "88000001",
+      "title": "Органайзер, поиск",
+      "date": "2026-11-14",
+      "views": "2373",
+      "clicks": "113",
+      "moneySpent": "678,00",
+      "avgBid": "6,00",
+      "orders": "9",
+      "ordersMoney": "11610,00"
+    },
+    {
+      "id": "88000001",
+      "title": "Органайзер, поиск",
+      "date": "2026-11-15",
+      "views": "2247",
+      "clicks": "107",
+      "moneySpent": "642,00",
+      "avgBid": "6,00",
+      "orders": "9",
+      "ordersMoney": "11610,00"
+    },
+    {
+      "id": "88000001",
+      "title": "Органайзер, поиск",
+      "date": "2026-11-16",
+      "views": "2310",
+      "clicks": "110",
+      "moneySpent": "660,00",
+      "avgBid": "6,00",
+      "orders": "9",
+      "ordersMoney": "11610,00"
+    },
+    {
+      "id": "88000001",
+      "title": "Органайзер, поиск",
+      "date": "2026-11-17",
+      "views": "2331",
+      "clicks": "111",
+      "moneySpent": "666,00",
+      "avgBid": "6,00",
+      "orders": "9",
+      "ordersMoney": "11610,00"
+    },
+    {
+      "id": "88000001",
+      "title": "Органайзер, поиск",
+      "date": "2026-11-18",
+      "views": "0",
+      "clicks": "0",
+      "moneySpent": "0,00",
+      "avgBid": "0,00",
+      "orders": "0",
+      "ordersMoney": "0,00"
+    },
+    {
+      "id": "88000001",
+      "title": "Органайзер, поиск",
+      "date": "2026-11-19",
+      "views": "0",
+      "clicks": "0",
+      "moneySpent": "0,00",
+      "avgBid": "0,00",
+      "orders": "0",
+      "ordersMoney": "0,00"
+    },
+    {
+      "id": "88000001",
+      "title": "Органайзер, поиск",
+      "date": "2026-11-20",
+      "views": "0",
+      "clicks": "0",
+      "moneySpent": "0,00",
+      "avgBid": "0,00",
+      "orders": "0",
+      "ordersMoney": "0,00"
+    },
+    {
+      "id": "88000001",
+      "title": "Органайзер, поиск",
+      "date": "2026-11-21",
+      "views": "0",
+      "clicks": "0",
+      "moneySpent": "0,00",
+      "avgBid": "0,00",
+      "orders": "0",
+      "ordersMoney": "0,00"
+    },
+    {
+      "id": "88000001",
+      "title": "Органайзер, поиск",
+      "date": "2026-11-22",
+      "views": "0",
+      "clicks": "0",
+      "moneySpent": "0,00",
+      "avgBid": "0,00",
+      "orders": "0",
+      "ordersMoney": "0,00"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "name": "seller-analyst",
+  "displayName": "ИИ-аналитик селлера",
+  "version": "0.2.0",
+  "description": "Находит, почему упали продажи на Wildberries и Ozon: смотрит заказы, остатки, цены и рекламу в вашем кабинете, на Wildberries ещё переходы и корзины. Если там всё в порядке, сравнивает товар с конкурентами в поиске.",
+  "author": { "name": "mpdata", "url": "https://mpdata.dev" },
+  "homepage": "https://mpdata.dev",
+  "license": "MIT",
+  "keywords": ["wildberries", "ozon", "селлер", "продажи", "аналитика", "marketplace", "seller"],
+  "userConfig": {
+    "wb_token": {
+      "type": "string",
+      "title": "Токен Wildberries",
+      "description": "Кабинет WB → Интеграции по API → Создать токен. Тип «Персональный», доступ «Только чтение», категории: Аналитика, Цены и скидки, Продвижение. Можно оставить пустым и сначала посмотреть учебный пример.",
+      "required": false,
+      "sensitive": true
+    },
+    "ozon_client_id": {
+      "type": "string",
+      "title": "Ozon: Client ID",
+      "description": "Кабинет Ozon → Настройки → Seller API, число над списком ключей. Нет магазина на Ozon — оставьте пустым.",
+      "required": false,
+      "sensitive": true
+    },
+    "ozon_api_key": {
+      "type": "string",
+      "title": "Ozon: ключ Seller API",
+      "description": "Там же → Сгенерировать ключ, роль «Admin read only». Ключ работает 3 месяца.",
+      "required": false,
+      "sensitive": true
+    },
+    "ozon_ads_client_id": {
+      "type": "string",
+      "title": "Реклама Ozon: Client ID",
+      "description": "Кабинет Ozon → Настройки → Performance API → сервисный аккаунт → Добавить ключ. Без него разбор будет, но без рекламы.",
+      "required": false,
+      "sensitive": true
+    },
+    "ozon_ads_client_secret": {
+      "type": "string",
+      "title": "Реклама Ozon: Client Secret",
+      "description": "Показывается вместе с Client ID рекламы.",
+      "required": false,
+      "sensitive": true
+    }
+  }
+}

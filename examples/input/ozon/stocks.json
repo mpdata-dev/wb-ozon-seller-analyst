@@ -1,0 +1,93 @@
+{
+  "_note": "Пример, цифры выдуманы",
+  "items": [
+    {
+      "product_id": 7000,
+      "offer_id": "ORG-3",
+      "stocks": [
+        {
+          "type": "fbo",
+          "sku": 999999800001,
+          "present": 906,
+          "reserved": 6,
+          "shipment_type": "SHIPMENT_TYPE_GENERAL",
+          "warehouse_ids": []
+        },
+        {
+          "type": "fbs",
+          "sku": 999999800001,
+          "present": 0,
+          "reserved": 0,
+          "shipment_type": "SHIPMENT_TYPE_GENERAL",
+          "warehouse_ids": []
+        }
+      ]
+    },
+    {
+      "product_id": 7001,
+      "offer_id": "KOR-2",
+      "stocks": [
+        {
+          "type": "fbo",
+          "sku": 999999800002,
+          "present": 546,
+          "reserved": 6,
+          "shipment_type": "SHIPMENT_TYPE_GENERAL",
+          "warehouse_ids": []
+        },
+        {
+          "type": "fbs",
+          "sku": 999999800002,
+          "present": 0,
+          "reserved": 0,
+          "shipment_type": "SHIPMENT_TYPE_GENERAL",
+          "warehouse_ids": []
+        }
+      ]
+    },
+    {
+      "product_id": 7002,
+      "offer_id": "VSH-10",
+      "stocks": [
+        {
+          "type": "fbo",
+          "sku": 999999800003,
+          "present": 486,
+          "reserved": 6,
+          "shipment_type": "SHIPMENT_TYPE_GENERAL",
+          "warehouse_ids": []
+        },
+        {
+          "type": "fbs",
+          "sku": 999999800003,
+          "present": 0,
+          "reserved": 0,
+          "shipment_type": "SHIPMENT_TYPE_GENERAL",
+          "warehouse_ids": []
+        }
+      ]
+    },
+    {
+      "product_id": 7003,
+      "offer_id": "KRB-2",
+      "stocks": [
+        {
+          "type": "fbo",
+          "sku": 999999800004,
+          "present": 68,
+          "reserved": 6,
+          "shipment_type": "SHIPMENT_TYPE_GENERAL",
+          "warehouse_ids": []
+        },
+        {
+          "type": "fbs",
+          "sku": 999999800004,
+          "present": 0,
+          "reserved": 0,
+          "shipment_type": "SHIPMENT_TYPE_GENERAL",
+          "warehouse_ids": []
+        }
+      ]
+    }
+  ]
+}

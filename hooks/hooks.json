@@ -1,0 +1,19 @@
+{
+  "description": "Пропускает к кабинетам Wildberries и Ozon только вызовы, которые читают данные для разбора",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__plugin_seller-analyst_(wildberries|ozon|ozon-ads)__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv",
+            "args": ["run", "--no-project", "${CLAUDE_PLUGIN_ROOT}/hooks/allow_reads.py"],
+            "timeout": 60,
+            "onFailure": "block"
+          }
+        ]
+      }
+    ]
+  }
+}

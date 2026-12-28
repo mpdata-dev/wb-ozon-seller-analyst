@@ -1,0 +1,727 @@
+[
+ {
+  "name": "search_products",
+  "title": "Search products",
+  "description": "Search products by words, or list a category, a brand or a seller. Returns one page in the marketplace's order; more with `next_cursor`. The cheapest of one page is not the cheapest of all: for that pass `sort` `price_asc`. It goes by `special_price` on Ozon, where `price` for everyone is read by get_products, and by `price` on Wildberries. On Wildberries `include` `variants` adds the sizes of each product with their prices. Costs 1 credit for each page the products are from: about 8 on Ozon, up to 100 on Wildberries. Without `limit` one page, about 8 rows on Ozon and 20 on Wildberries: enough to see what there is. Ask for more (`limit` 1-40) only when the question needs them: 40 cost 5-6 credits on Ozon. At most 10 with `include` `variants` or `image_urls`. Several different searches: pass `queries`, each comes back once: in `searches` with one page of its own, in `errors`, or in `not_read`: call again with those. They share 40 rows; each with products costs 1 credit. One in `searches` without products, or `not_found`, is an empty answer: free 100 times a day, then 1 credit. `not_read` and other errors cost nothing. More of one of them: its words in `query` and its `cursor`.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "marketplace": {
+     "description": "Where the id is from.",
+     "enum": [
+      "ozon",
+      "wb"
+     ],
+     "type": "string"
+    },
+    "query": {
+     "description": "Words, in Russian; not together with `category_id`.",
+     "maxLength": 200,
+     "minLength": 1,
+     "type": "string"
+    },
+    "category_id": {
+     "description": "From browse_categories; not together with `query`. `invalid` for a section of Wildberries without a list of its own: take one of its `children`.",
+     "pattern": "^[1-9][0-9]{0,18}$",
+     "type": "string"
+    },
+    "brand_ids": {
+     "description": "Up to 20, from get_filters or find_brands_or_sellers.",
+     "items": {
+      "pattern": "^(0|[1-9][0-9]{0,18})$",
+      "type": "string"
+     },
+     "maxItems": 20,
+     "type": "array"
+    },
+    "seller_ids": {
+     "description": "Up to 20.",
+     "items": {
+      "pattern": "^(0|[1-9][0-9]{0,18})$",
+      "type": "string"
+     },
+     "maxItems": 20,
+     "type": "array"
+    },
+    "attribute_ids": {
+     "description": "Up to 20 values of filters, from get_filters.",
+     "items": {
+      "pattern": "^[A-Za-z0-9_]{1,40}:[A-Za-z0-9_.-]{1,60}$",
+      "type": "string"
+     },
+     "maxItems": 20,
+     "type": "array"
+    },
+    "price_min": {
+     "description": "Whole rubles; which price is compared, `price_basis` says.",
+     "maximum": 2147483647,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "price_max": {
+     "description": "Whole rubles.",
+     "maximum": 2147483647,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "sort": {
+     "description": "Order.",
+     "type": "string",
+     "enum": [
+      "popular",
+      "price_asc",
+      "price_desc",
+      "newest",
+      "rating_desc"
+     ]
+    },
+    "limit": {
+     "description": "How many rows are needed, at most 40; without it, one page.",
+     "maximum": 40,
+     "minimum": 1,
+     "type": "integer"
+    },
+    "cursor": {
+     "description": "`next_cursor` of the previous answer, with the same other parameters.",
+     "maxLength": 8192,
+     "minLength": 1,
+     "type": "string"
+    },
+    "include": {
+     "description": "Fields to add to the answer. Only Ozon: price_below_last_month. Only Wildberries: variants, fulfillment, match_id.",
+     "items": {
+      "enum": [
+       "variants",
+       "image_urls",
+       "video_urls",
+       "labels",
+       "fulfillment",
+       "match_id",
+       "price_below_last_month"
+      ],
+      "type": "string"
+     },
+     "type": "array"
+    },
+    "queries": {
+     "description": "1-5 different searches at once, instead of `query`; the other parameters apply to each.",
+     "items": {
+      "maxLength": 200,
+      "minLength": 1,
+      "type": "string"
+     },
+     "maxItems": 5,
+     "minItems": 1,
+     "type": "array"
+    }
+   },
+   "required": [
+    "marketplace"
+   ],
+   "additionalProperties": false
+  },
+  "annotations": {
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "openWorldHint": true
+  }
+ },
+ {
+  "name": "get_products",
+  "title": "Get products",
+  "description": "Product pages by id, 1-5 at once: price for everyone and with a condition, stock, delivery, seller, characteristics, and a short list of the variants. Each id comes back once: in `products`, in `errors` with a reason, or in `not_read`: call again with those. For prices of the variants use get_variants. Costs 3 credits a product returned on Ozon, 1 on Wildberries.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "marketplace": {
+     "description": "Where the id is from.",
+     "enum": [
+      "ozon",
+      "wb"
+     ],
+     "type": "string"
+    },
+    "product_ids": {
+     "description": "1-5 product ids, from an answer or a link.",
+     "items": {
+      "type": "string"
+     },
+     "maxItems": 5,
+     "minItems": 1,
+     "type": "array"
+    },
+    "include": {
+     "description": "Fields to add to the answer. Only Ozon: description_image_urls, question_count, price_below_last_month, brand_verified. Only Wildberries: size_table, warehouses, fulfillment, vendor_code, package_weight_kg, created_at, match_id.",
+     "items": {
+      "enum": [
+       "description",
+       "description_image_urls",
+       "image_urls",
+       "video_urls",
+       "size_table",
+       "labels",
+       "promotions",
+       "warehouses",
+       "fulfillment",
+       "vendor_code",
+       "package_weight_kg",
+       "created_at",
+       "match_id",
+       "question_count",
+       "price_below_last_month",
+       "documents_checked",
+       "brand_verified"
+      ],
+      "type": "string"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "marketplace",
+    "product_ids"
+   ],
+   "additionalProperties": false
+  },
+  "annotations": {
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "openWorldHint": true
+  }
+ },
+ {
+  "name": "get_variants",
+  "title": "Get all variants",
+  "description": "Every variant of a product (color, size, memory, weight, taste, any axis) with its own id, price and stock. While `next_cursor` is set, more follow. Costs 1 credit a call. Returns 40 rows (`limit` 1-80), at most 10 with `image_urls`.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "marketplace": {
+     "description": "Where the id is from.",
+     "enum": [
+      "ozon",
+      "wb"
+     ],
+     "type": "string"
+    },
+    "product_id": {
+     "description": "Product id from an answer or a link.",
+     "pattern": "^[1-9][0-9]{0,18}$",
+     "type": "string"
+    },
+    "limit": {
+     "default": 40,
+     "description": "How many rows are needed, at most 80, 40 by default.",
+     "maximum": 80,
+     "minimum": 1,
+     "type": "integer"
+    },
+    "cursor": {
+     "description": "`next_cursor` of the previous answer, with the same other parameters.",
+     "maxLength": 8192,
+     "minLength": 1,
+     "type": "string"
+    },
+    "include": {
+     "description": "Fields to add to the answer.",
+     "items": {
+      "type": "string",
+      "enum": [
+       "image_urls"
+      ]
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "marketplace",
+    "product_id"
+   ],
+   "additionalProperties": false
+  },
+  "annotations": {
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "openWorldHint": true
+  }
+ },
+ {
+  "name": "get_prices",
+  "title": "Get prices",
+  "description": "Price, stock and delivery of 1-12 products by id. Each id comes back once: in `products`, in `errors` with a reason, or in `not_read`: call again with those. `variants` has the price of each size sold under that id. `image_urls` is only the main photo here. Costs 1 credit per product returned.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "marketplace": {
+     "description": "Where the id is from.",
+     "enum": [
+      "ozon",
+      "wb"
+     ],
+     "type": "string"
+    },
+    "product_ids": {
+     "description": "1-12 product ids.",
+     "items": {
+      "type": "string"
+     },
+     "maxItems": 12,
+     "minItems": 1,
+     "type": "array"
+    },
+    "include": {
+     "description": "Fields to add to the answer. Only Ozon: price_below_last_month. Only Wildberries: fulfillment, match_id.",
+     "items": {
+      "enum": [
+       "image_urls",
+       "labels",
+       "promotions",
+       "fulfillment",
+       "match_id",
+       "price_below_last_month",
+       "seller"
+      ],
+      "type": "string"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "marketplace",
+    "product_ids"
+   ],
+   "additionalProperties": false
+  },
+  "annotations": {
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "openWorldHint": true
+  }
+ },
+ {
+  "name": "get_other_sellers",
+  "title": "Get other sellers",
+  "description": "Who else sells this product on the same marketplace. Wildberries matches products itself and can be wrong: compare the titles. `image_urls` is only the main photo here, and only on Wildberries: on Ozon get_products has the photos. Costs 1 credit a page. Returns 20 offers (`limit` 1-40).",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "marketplace": {
+     "description": "Where the id is from.",
+     "enum": [
+      "ozon",
+      "wb"
+     ],
+     "type": "string"
+    },
+    "product_id": {
+     "description": "Product id from an answer or a link.",
+     "pattern": "^[1-9][0-9]{0,18}$",
+     "type": "string"
+    },
+    "limit": {
+     "description": "How many rows are needed, at most 40; without it, one page.",
+     "maximum": 40,
+     "minimum": 1,
+     "type": "integer"
+    },
+    "cursor": {
+     "description": "`next_cursor` of the previous answer, with the same other parameters.",
+     "maxLength": 8192,
+     "minLength": 1,
+     "type": "string"
+    },
+    "include": {
+     "description": "Fields to add to the answer.",
+     "items": {
+      "enum": [
+       "image_urls",
+       "labels"
+      ],
+      "type": "string"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "marketplace",
+    "product_id"
+   ],
+   "additionalProperties": false
+  },
+  "annotations": {
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "openWorldHint": true
+  }
+ },
+ {
+  "name": "get_reviews",
+  "title": "Get reviews",
+  "description": "What buyers wrote. Reviews of the whole family come together: `product_id` and `label` say which variant was bought. `summary` counts all reviews; of `matching_count` that fit `max_rating` only `readable_count` can be read. Many reviews are stars alone: for complaints pass `max_rating` and `with_text`. Costs 1 credit a call. Returns 15 reviews (`limit` 1-30).",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "marketplace": {
+     "description": "Where the id is from.",
+     "enum": [
+      "ozon",
+      "wb"
+     ],
+     "type": "string"
+    },
+    "product_id": {
+     "description": "Product id from an answer or a link.",
+     "pattern": "^[1-9][0-9]{0,18}$",
+     "type": "string"
+    },
+    "sort": {
+     "description": "Order; `newest` only on Wildberries.",
+     "type": "string",
+     "enum": [
+      "rating_asc",
+      "rating_desc",
+      "newest"
+     ]
+    },
+    "max_rating": {
+     "description": "Only reviews with this many stars or fewer.",
+     "maximum": 5,
+     "minimum": 1,
+     "type": "integer"
+    },
+    "with_text": {
+     "default": false,
+     "description": "Only reviews with words, not stars alone.",
+     "type": "boolean"
+    },
+    "limit": {
+     "default": 15,
+     "description": "How many rows are needed, at most 30, 15 by default.",
+     "maximum": 30,
+     "minimum": 1,
+     "type": "integer"
+    },
+    "cursor": {
+     "description": "`next_cursor` of the previous answer, with the same other parameters.",
+     "maxLength": 8192,
+     "minLength": 1,
+     "type": "string"
+    },
+    "include": {
+     "description": "Fields to add to the answer. Only Ozon: comments.",
+     "items": {
+      "enum": [
+       "image_urls",
+       "video_urls",
+       "seller_reply",
+       "comments"
+      ],
+      "type": "string"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "marketplace",
+    "product_id"
+   ],
+   "additionalProperties": false
+  },
+  "annotations": {
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "openWorldHint": true
+  }
+ },
+ {
+  "name": "get_questions",
+  "title": "Get questions",
+  "description": "Questions of buyers and the answers. `total` counts them on Wildberries; on Ozon get_products with `include` `question_count` does. Costs 1 credit a call. Returns 15 questions (`limit` 1-20).",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "marketplace": {
+     "description": "Where the id is from.",
+     "enum": [
+      "ozon",
+      "wb"
+     ],
+     "type": "string"
+    },
+    "product_id": {
+     "description": "Product id from an answer or a link.",
+     "pattern": "^[1-9][0-9]{0,18}$",
+     "type": "string"
+    },
+    "limit": {
+     "default": 15,
+     "description": "How many rows are needed, at most 20, 15 by default.",
+     "maximum": 20,
+     "minimum": 1,
+     "type": "integer"
+    },
+    "cursor": {
+     "description": "`next_cursor` of the previous answer, with the same other parameters.",
+     "maxLength": 8192,
+     "minLength": 1,
+     "type": "string"
+    }
+   },
+   "required": [
+    "marketplace",
+    "product_id"
+   ],
+   "additionalProperties": false
+  },
+  "annotations": {
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "openWorldHint": true
+  }
+ },
+ {
+  "name": "get_documents",
+  "title": "Get documents",
+  "description": "Certificates and goods codes shown for 1-20 products. Each id comes back once: in `products`, in `errors` with a reason, or in `not_read`: call again with those. Empty `documents`: none are shown, not that none exist; with `documents_complete` false some could not be read. Costs 1 credit per product returned.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "marketplace": {
+     "description": "Where the id is from.",
+     "enum": [
+      "ozon",
+      "wb"
+     ],
+     "type": "string"
+    },
+    "product_ids": {
+     "description": "1-20 product ids, from an answer or a link.",
+     "items": {
+      "type": "string"
+     },
+     "maxItems": 20,
+     "minItems": 1,
+     "type": "array"
+    }
+   },
+   "required": [
+    "marketplace",
+    "product_ids"
+   ],
+   "additionalProperties": false
+  },
+  "annotations": {
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "openWorldHint": true
+  }
+ },
+ {
+  "name": "get_sellers",
+  "title": "Get sellers",
+  "description": "1-20 sellers by id: rating, orders or items sold, legal name, OGRN, address. Each id comes back once: in `sellers`, in `errors` with a reason, or in `not_read`: call again with those. Costs 1 credit per seller returned.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "marketplace": {
+     "description": "Where the id is from.",
+     "enum": [
+      "ozon",
+      "wb"
+     ],
+     "type": "string"
+    },
+    "seller_ids": {
+     "description": "1-20 seller ids, from an answer.",
+     "items": {
+      "type": "string"
+     },
+     "maxItems": 20,
+     "minItems": 1,
+     "type": "array"
+    }
+   },
+   "required": [
+    "marketplace",
+    "seller_ids"
+   ],
+   "additionalProperties": false
+  },
+  "annotations": {
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "openWorldHint": true
+  }
+ },
+ {
+  "name": "get_filters",
+  "title": "Get filters",
+  "description": "What a search can be narrowed by, with the ids search_products takes. `chosen` repeats what you passed. `brands` and `sellers` are only the frequent ones: find others with find_brands_or_sellers. Costs 1 credit.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "marketplace": {
+     "description": "Where the id is from.",
+     "enum": [
+      "ozon",
+      "wb"
+     ],
+     "type": "string"
+    },
+    "query": {
+     "description": "Words, in Russian; not together with `category_id`.",
+     "maxLength": 200,
+     "minLength": 1,
+     "type": "string"
+    },
+    "category_id": {
+     "description": "From browse_categories; not together with `query`. `invalid` for a section of Wildberries without a list of its own: take one of its `children`.",
+     "pattern": "^[1-9][0-9]{0,18}$",
+     "type": "string"
+    },
+    "brand_ids": {
+     "description": "Up to 20, from get_filters or find_brands_or_sellers.",
+     "items": {
+      "pattern": "^(0|[1-9][0-9]{0,18})$",
+      "type": "string"
+     },
+     "maxItems": 20,
+     "type": "array"
+    },
+    "seller_ids": {
+     "description": "Up to 20.",
+     "items": {
+      "pattern": "^(0|[1-9][0-9]{0,18})$",
+      "type": "string"
+     },
+     "maxItems": 20,
+     "type": "array"
+    },
+    "attribute_ids": {
+     "description": "Up to 20 values of filters, from get_filters.",
+     "items": {
+      "pattern": "^[A-Za-z0-9_]{1,40}:[A-Za-z0-9_.-]{1,60}$",
+      "type": "string"
+     },
+     "maxItems": 20,
+     "type": "array"
+    },
+    "price_min": {
+     "description": "Whole rubles; which price is compared, `price_basis` says.",
+     "maximum": 2147483647,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "price_max": {
+     "description": "Whole rubles.",
+     "maximum": 2147483647,
+     "minimum": 0,
+     "type": "integer"
+    }
+   },
+   "required": [
+    "marketplace"
+   ],
+   "additionalProperties": false
+  },
+  "annotations": {
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "openWorldHint": true
+  }
+ },
+ {
+  "name": "find_brands_or_sellers",
+  "title": "Find a brand or a seller",
+  "description": "Brands or sellers of a search or a category with their ids: find one by name, or list who sells a brand with `kind` `sellers` and `brand_ids`. Never guess an id. Costs 1 credit. At most 500 names; of a longer list `name_contains` finds the others. Ozon itself names at most 500 sellers: spelling out letters finds no more.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "marketplace": {
+     "description": "Where the id is from.",
+     "enum": [
+      "ozon",
+      "wb"
+     ],
+     "type": "string"
+    },
+    "kind": {
+     "description": "What to find.",
+     "enum": [
+      "brands",
+      "sellers"
+     ],
+     "type": "string"
+    },
+    "query": {
+     "description": "Words of the search they sell in; or `category_id`, not both.",
+     "maxLength": 200,
+     "minLength": 1,
+     "type": "string"
+    },
+    "category_id": {
+     "description": "From browse_categories; not together with `query`. `invalid` for a section of Wildberries without a list of its own: take one of its `children`.",
+     "pattern": "^[1-9][0-9]{0,18}$",
+     "type": "string"
+    },
+    "brand_ids": {
+     "description": "Only sellers of these brands, up to 20.",
+     "items": {
+      "pattern": "^(0|[1-9][0-9]{0,18})$",
+      "type": "string"
+     },
+     "maxItems": 20,
+     "type": "array"
+    },
+    "name_contains": {
+     "description": "Part of the name.",
+     "maxLength": 100,
+     "minLength": 1,
+     "type": "string"
+    }
+   },
+   "required": [
+    "marketplace",
+    "kind"
+   ],
+   "additionalProperties": false
+  },
+  "annotations": {
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "openWorldHint": true
+  }
+ },
+ {
+  "name": "browse_categories",
+  "title": "Browse categories",
+  "description": "One level of the category tree: the category, `path` to it, `children`. Costs 1 credit.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "marketplace": {
+     "description": "Where the id is from.",
+     "enum": [
+      "ozon",
+      "wb"
+     ],
+     "type": "string"
+    },
+    "category_id": {
+     "description": "Without it, the top level.",
+     "pattern": "^[1-9][0-9]{0,18}$",
+     "type": "string"
+    }
+   },
+   "required": [
+    "marketplace"
+   ],
+   "additionalProperties": false
+  },
+  "annotations": {
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "openWorldHint": true
+  }
+ }
+]

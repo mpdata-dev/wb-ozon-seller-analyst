@@ -1,0 +1,55 @@
+{
+  "_note": "Пример, цифры выдуманы",
+  "data": {
+    "items": [
+      {
+        "nmId": 999999900001,
+        "chrtId": 9999999000010,
+        "warehouseId": -1000001,
+        "warehouseName": "Учебный склад",
+        "regionName": "Центральный",
+        "countryName": "Россия",
+        "cargoType": "",
+        "quantity": 640,
+        "inWayToClient": 12,
+        "inWayFromClient": 3
+      },
+      {
+        "nmId": 999999900002,
+        "chrtId": 9999999000020,
+        "warehouseId": -1000001,
+        "warehouseName": "Учебный склад",
+        "regionName": "Центральный",
+        "countryName": "Россия",
+        "cargoType": "",
+        "quantity": 410,
+        "inWayToClient": 12,
+        "inWayFromClient": 3
+      },
+      {
+        "nmId": 999999900003,
+        "chrtId": 9999999000030,
+        "warehouseId": -1000001,
+        "warehouseName": "Учебный склад",
+        "regionName": "Центральный",
+        "countryName": "Россия",
+        "cargoType": "",
+        "quantity": 155,
+        "inWayToClient": 12,
+        "inWayFromClient": 3
+      },
+      {
+        "nmId": 999999900004,
+        "chrtId": 9999999000040,
+        "warehouseId": -1000001,
+        "warehouseName": "Учебный склад",
+        "regionName": "Центральный",
+        "countryName": "Россия",
+        "cargoType": "",
+        "quantity": 280,
+        "inWayToClient": 12,
+        "inWayFromClient": 3
+      }
+    ]
+  }
+}

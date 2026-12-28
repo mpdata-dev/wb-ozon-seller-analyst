@@ -1,0 +1,43 @@
+{
+  "_note": "Пример, цифры выдуманы",
+  "adverts": [
+    {
+      "advertId": 77000001,
+      "status": 9,
+      "timestamps": {
+        "created": "2026-09-01T10:00:00+03:00",
+        "updated": "2026-10-05T10:00:00+03:00",
+        "started": "2026-09-01T12:00:00+03:00",
+        "ended": "2100-01-01T00:00:00+03:00"
+      },
+      "settings": {
+        "paymentType": "cpm",
+        "name": "Плед, поиск",
+        "placements": {
+          "search": true,
+          "recommendations": false
+        }
+      },
+      "nms": [
+        {
+          "nmId": 999999900001,
+          "subject": {
+            "id": 11,
+            "name": "Пледы"
+          },
+          "bids": [
+            {
+              "type": "search",
+              "value": 25000
+            }
+          ]
+        }
+      ],
+      "currency": "RUB",
+      "restrictions": {
+        "canChangeNms": true
+      }
+    }
+  ],
+  "next": ""
+}

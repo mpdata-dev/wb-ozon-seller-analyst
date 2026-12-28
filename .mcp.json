@@ -1,0 +1,34 @@
+{
+  "mcpServers": {
+    "wildberries": {
+      "command": "uvx",
+      "args": ["--from", "marketplaces-mcp-ru==0.10.0", "wb-mcp"],
+      "env": {
+        "WB_API_TOKEN": "${user_config.wb_token}",
+        "MARKETPLACE_MCP_HOME": "${CLAUDE_PLUGIN_DATA}/marketplace-mcp"
+      }
+    },
+    "ozon": {
+      "command": "uvx",
+      "args": ["--from", "marketplaces-mcp-ru==0.10.0", "ozon-mcp"],
+      "env": {
+        "OZON_CLIENT_ID": "${user_config.ozon_client_id}",
+        "OZON_API_KEY": "${user_config.ozon_api_key}",
+        "MARKETPLACE_MCP_HOME": "${CLAUDE_PLUGIN_DATA}/marketplace-mcp"
+      }
+    },
+    "ozon-ads": {
+      "command": "uvx",
+      "args": ["--from", "marketplaces-mcp-ru==0.10.0", "ozon-perf-mcp"],
+      "env": {
+        "OZON_PERF_CLIENT_ID": "${user_config.ozon_ads_client_id}",
+        "OZON_PERF_CLIENT_SECRET": "${user_config.ozon_ads_client_secret}",
+        "MARKETPLACE_MCP_HOME": "${CLAUDE_PLUGIN_DATA}/marketplace-mcp"
+      }
+    },
+    "mpdata": {
+      "type": "http",
+      "url": "${MPDATA_BASE_URL:-https://api.mpdata.dev}/mcp"
+    }
+  }
+}

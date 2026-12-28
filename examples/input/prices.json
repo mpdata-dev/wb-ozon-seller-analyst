@@ -1,0 +1,77 @@
+{
+  "_note": "Пример, цифры выдуманы",
+  "data": {
+    "listGoods": [
+      {
+        "nmID": 999999900001,
+        "vendorCode": "PL-150",
+        "sizes": [
+          {
+            "sizeID": 9999999000010,
+            "price": 3650,
+            "discountedPrice": 2190,
+            "clubDiscountedPrice": 2190,
+            "techSizeName": "0"
+          }
+        ],
+        "currencyIsoCode4217": "RUB",
+        "discount": 40,
+        "clubDiscount": 0,
+        "editableSizePrice": false
+      },
+      {
+        "nmID": 999999900002,
+        "vendorCode": "PD-45",
+        "sizes": [
+          {
+            "sizeID": 9999999000020,
+            "price": 1498,
+            "discountedPrice": 899,
+            "clubDiscountedPrice": 899,
+            "techSizeName": "0"
+          }
+        ],
+        "currencyIsoCode4217": "RUB",
+        "discount": 40,
+        "clubDiscount": 0,
+        "editableSizePrice": false
+      },
+      {
+        "nmID": 999999900003,
+        "vendorCode": "KB-60",
+        "sizes": [
+          {
+            "sizeID": 9999999000030,
+            "price": 2498,
+            "discountedPrice": 1499,
+            "clubDiscountedPrice": 1499,
+            "techSizeName": "0"
+          }
+        ],
+        "currencyIsoCode4217": "RUB",
+        "discount": 40,
+        "clubDiscount": 0,
+        "editableSizePrice": false
+      },
+      {
+        "nmID": 999999900004,
+        "vendorCode": "SS-4",
+        "sizes": [
+          {
+            "sizeID": 9999999000040,
+            "price": 998,
+            "discountedPrice": 599,
+            "clubDiscountedPrice": 599,
+            "techSizeName": "0"
+          }
+        ],
+        "currencyIsoCode4217": "RUB",
+        "discount": 40,
+        "clubDiscount": 0,
+        "editableSizePrice": false
+      }
+    ]
+  },
+  "error": false,
+  "errorText": ""
+}

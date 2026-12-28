@@ -1,0 +1,408 @@
+{
+  "_note": "Пример, цифры выдуманы",
+  "data": {
+    "products": [
+      {
+        "product": {
+          "nmId": 999999900001,
+          "title": "Плед вязаный 150×200 см",
+          "vendorCode": "PL-150",
+          "brandName": "Учебный бренд",
+          "subjectId": 11,
+          "subjectName": "Пледы",
+          "tags": [],
+          "productRating": 9.4,
+          "feedbackRating": 4.8,
+          "stocks": {
+            "wb": 640,
+            "mp": 0,
+            "balanceSum": 1401600
+          }
+        },
+        "statistic": {
+          "selected": {
+            "period": {
+              "start": "2026-11-16",
+              "end": "2026-11-22"
+            },
+            "openCount": 4150,
+            "cartCount": 373,
+            "orderCount": 104,
+            "orderSum": 227760,
+            "buyoutCount": 52,
+            "buyoutSum": 113880,
+            "cancelCount": 2,
+            "cancelSum": 4380,
+            "avgPrice": 2190,
+            "avgOrdersCountPerDay": 14.86,
+            "shareOrderPercent": 48.4,
+            "addToWishlist": 34,
+            "timeToReady": {
+              "days": 2,
+              "hours": 6,
+              "mins": 0
+            },
+            "localizationPercent": 100,
+            "wbClub": {
+              "orderCount": 0,
+              "orderSum": 0,
+              "buyoutSum": 0,
+              "buyoutCount": 0,
+              "cancelSum": 0,
+              "cancelCount": 0,
+              "avgPrice": 0,
+              "buyoutPercent": 0,
+              "avgOrderCountPerDay": 0
+            },
+            "conversions": {
+              "addToCartPercent": 9,
+              "cartToOrderPercent": 28,
+              "buyoutPercent": 88
+            }
+          },
+          "past": {
+            "period": {
+              "start": "2026-11-09",
+              "end": "2026-11-15"
+            },
+            "openCount": 4200,
+            "cartCount": 504,
+            "orderCount": 168,
+            "orderSum": 367920,
+            "buyoutCount": 84,
+            "buyoutSum": 183960,
+            "cancelCount": 2,
+            "cancelSum": 4380,
+            "avgPrice": 2190,
+            "avgOrdersCountPerDay": 24.0,
+            "shareOrderPercent": 60.2,
+            "addToWishlist": 56,
+            "timeToReady": {
+              "days": 2,
+              "hours": 6,
+              "mins": 0
+            },
+            "localizationPercent": 100,
+            "wbClub": {
+              "orderCount": 0,
+              "orderSum": 0,
+              "buyoutSum": 0,
+              "buyoutCount": 0,
+              "cancelSum": 0,
+              "cancelCount": 0,
+              "avgPrice": 0,
+              "buyoutPercent": 0,
+              "avgOrderCountPerDay": 0
+            },
+            "conversions": {
+              "addToCartPercent": 12,
+              "cartToOrderPercent": 33,
+              "buyoutPercent": 88
+            }
+          }
+        }
+      },
+      {
+        "product": {
+          "nmId": 999999900002,
+          "title": "Подушка декоративная 45×45 см",
+          "vendorCode": "PD-45",
+          "brandName": "Учебный бренд",
+          "subjectId": 12,
+          "subjectName": "Подушки декоративные",
+          "tags": [],
+          "productRating": 9.4,
+          "feedbackRating": 4.7,
+          "stocks": {
+            "wb": 410,
+            "mp": 0,
+            "balanceSum": 368590
+          }
+        },
+        "statistic": {
+          "selected": {
+            "period": {
+              "start": "2026-11-16",
+              "end": "2026-11-22"
+            },
+            "openCount": 2540,
+            "cartCount": 381,
+            "orderCount": 127,
+            "orderSum": 114173,
+            "buyoutCount": 63,
+            "buyoutSum": 56637,
+            "cancelCount": 2,
+            "cancelSum": 1798,
+            "avgPrice": 899,
+            "avgOrdersCountPerDay": 18.14,
+            "shareOrderPercent": 24.3,
+            "addToWishlist": 42,
+            "timeToReady": {
+              "days": 2,
+              "hours": 6,
+              "mins": 0
+            },
+            "localizationPercent": 100,
+            "wbClub": {
+              "orderCount": 0,
+              "orderSum": 0,
+              "buyoutSum": 0,
+              "buyoutCount": 0,
+              "cancelSum": 0,
+              "cancelCount": 0,
+              "avgPrice": 0,
+              "buyoutPercent": 0,
+              "avgOrderCountPerDay": 0
+            },
+            "conversions": {
+              "addToCartPercent": 15,
+              "cartToOrderPercent": 33,
+              "buyoutPercent": 88
+            }
+          },
+          "past": {
+            "period": {
+              "start": "2026-11-09",
+              "end": "2026-11-15"
+            },
+            "openCount": 2600,
+            "cartCount": 390,
+            "orderCount": 130,
+            "orderSum": 116870,
+            "buyoutCount": 65,
+            "buyoutSum": 58435,
+            "cancelCount": 2,
+            "cancelSum": 1798,
+            "avgPrice": 899,
+            "avgOrdersCountPerDay": 18.57,
+            "shareOrderPercent": 19.1,
+            "addToWishlist": 43,
+            "timeToReady": {
+              "days": 2,
+              "hours": 6,
+              "mins": 0
+            },
+            "localizationPercent": 100,
+            "wbClub": {
+              "orderCount": 0,
+              "orderSum": 0,
+              "buyoutSum": 0,
+              "buyoutCount": 0,
+              "cancelSum": 0,
+              "cancelCount": 0,
+              "avgPrice": 0,
+              "buyoutPercent": 0,
+              "avgOrderCountPerDay": 0
+            },
+            "conversions": {
+              "addToCartPercent": 15,
+              "cartToOrderPercent": 33,
+              "buyoutPercent": 88
+            }
+          }
+        }
+      },
+      {
+        "product": {
+          "nmId": 999999900003,
+          "title": "Корзина для белья плетёная",
+          "vendorCode": "KB-60",
+          "brandName": "Учебный бренд",
+          "subjectId": 13,
+          "subjectName": "Корзины для белья",
+          "tags": [],
+          "productRating": 9.4,
+          "feedbackRating": 4.6,
+          "stocks": {
+            "wb": 155,
+            "mp": 0,
+            "balanceSum": 232345
+          }
+        },
+        "statistic": {
+          "selected": {
+            "period": {
+              "start": "2026-11-16",
+              "end": "2026-11-22"
+            },
+            "openCount": 1830,
+            "cartCount": 201,
+            "orderCount": 65,
+            "orderSum": 97435,
+            "buyoutCount": 32,
+            "buyoutSum": 47968,
+            "cancelCount": 2,
+            "cancelSum": 2998,
+            "avgPrice": 1499,
+            "avgOrdersCountPerDay": 9.29,
+            "shareOrderPercent": 20.7,
+            "addToWishlist": 21,
+            "timeToReady": {
+              "days": 2,
+              "hours": 6,
+              "mins": 0
+            },
+            "localizationPercent": 100,
+            "wbClub": {
+              "orderCount": 0,
+              "orderSum": 0,
+              "buyoutSum": 0,
+              "buyoutCount": 0,
+              "cancelSum": 0,
+              "cancelCount": 0,
+              "avgPrice": 0,
+              "buyoutPercent": 0,
+              "avgOrderCountPerDay": 0
+            },
+            "conversions": {
+              "addToCartPercent": 11,
+              "cartToOrderPercent": 32,
+              "buyoutPercent": 88
+            }
+          },
+          "past": {
+            "period": {
+              "start": "2026-11-09",
+              "end": "2026-11-15"
+            },
+            "openCount": 1800,
+            "cartCount": 198,
+            "orderCount": 63,
+            "orderSum": 94437,
+            "buyoutCount": 31,
+            "buyoutSum": 46469,
+            "cancelCount": 2,
+            "cancelSum": 2998,
+            "avgPrice": 1499,
+            "avgOrdersCountPerDay": 9.0,
+            "shareOrderPercent": 15.4,
+            "addToWishlist": 21,
+            "timeToReady": {
+              "days": 2,
+              "hours": 6,
+              "mins": 0
+            },
+            "localizationPercent": 100,
+            "wbClub": {
+              "orderCount": 0,
+              "orderSum": 0,
+              "buyoutSum": 0,
+              "buyoutCount": 0,
+              "cancelSum": 0,
+              "cancelCount": 0,
+              "avgPrice": 0,
+              "buyoutPercent": 0,
+              "avgOrderCountPerDay": 0
+            },
+            "conversions": {
+              "addToCartPercent": 11,
+              "cartToOrderPercent": 32,
+              "buyoutPercent": 88
+            }
+          }
+        }
+      },
+      {
+        "product": {
+          "nmId": 999999900004,
+          "title": "Салфетки сервировочные, 4 шт.",
+          "vendorCode": "SS-4",
+          "brandName": "Учебный бренд",
+          "subjectId": 14,
+          "subjectName": "Салфетки сервировочные",
+          "tags": [],
+          "productRating": 9.4,
+          "feedbackRating": 4.9,
+          "stocks": {
+            "wb": 280,
+            "mp": 0,
+            "balanceSum": 167720
+          }
+        },
+        "statistic": {
+          "selected": {
+            "period": {
+              "start": "2026-11-16",
+              "end": "2026-11-22"
+            },
+            "openCount": 880,
+            "cartCount": 141,
+            "orderCount": 52,
+            "orderSum": 31148,
+            "buyoutCount": 26,
+            "buyoutSum": 15574,
+            "cancelCount": 2,
+            "cancelSum": 1198,
+            "avgPrice": 599,
+            "avgOrdersCountPerDay": 7.43,
+            "shareOrderPercent": 6.6,
+            "addToWishlist": 17,
+            "timeToReady": {
+              "days": 2,
+              "hours": 6,
+              "mins": 0
+            },
+            "localizationPercent": 100,
+            "wbClub": {
+              "orderCount": 0,
+              "orderSum": 0,
+              "buyoutSum": 0,
+              "buyoutCount": 0,
+              "cancelSum": 0,
+              "cancelCount": 0,
+              "avgPrice": 0,
+              "buyoutPercent": 0,
+              "avgOrderCountPerDay": 0
+            },
+            "conversions": {
+              "addToCartPercent": 16,
+              "cartToOrderPercent": 37,
+              "buyoutPercent": 88
+            }
+          },
+          "past": {
+            "period": {
+              "start": "2026-11-09",
+              "end": "2026-11-15"
+            },
+            "openCount": 900,
+            "cartCount": 144,
+            "orderCount": 54,
+            "orderSum": 32346,
+            "buyoutCount": 27,
+            "buyoutSum": 16173,
+            "cancelCount": 2,
+            "cancelSum": 1198,
+            "avgPrice": 599,
+            "avgOrdersCountPerDay": 7.71,
+            "shareOrderPercent": 5.3,
+            "addToWishlist": 18,
+            "timeToReady": {
+              "days": 2,
+              "hours": 6,
+              "mins": 0
+            },
+            "localizationPercent": 100,
+            "wbClub": {
+              "orderCount": 0,
+              "orderSum": 0,
+              "buyoutSum": 0,
+              "buyoutCount": 0,
+              "cancelSum": 0,
+              "cancelCount": 0,
+              "avgPrice": 0,
+              "buyoutPercent": 0,
+              "avgOrderCountPerDay": 0
+            },
+            "conversions": {
+              "addToCartPercent": 16,
+              "cartToOrderPercent": 38,
+              "buyoutPercent": 88
+            }
+          }
+        }
+      }
+    ],
+    "currency": "RUB"
+  }
+}

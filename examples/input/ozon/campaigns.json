@@ -1,0 +1,22 @@
+{
+  "_note": "Пример, цифры выдуманы",
+  "list": [
+    {
+      "id": "88000001",
+      "title": "Органайзер, поиск",
+      "state": "CAMPAIGN_STATE_STOPPED",
+      "advObjectType": "SKU",
+      "paymentType": "CPC",
+      "fromDate": "2026-09-01",
+      "toDate": "",
+      "placement": [
+        "PLACEMENT_TOP_PROMOTION"
+      ],
+      "budget": "51000000000",
+      "dailyBudget": "0",
+      "weeklyBudget": "0",
+      "createdAt": "2026-09-01T09:00:00Z",
+      "updatedAt": "2026-11-18T00:10:00Z"
+    }
+  ]
+}
