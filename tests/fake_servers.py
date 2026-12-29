@@ -138,9 +138,7 @@ def load_lifelike(path):
     text = path.read_text(encoding="utf-8")
     for training, lifelike in LIFELIKE_NAMES.items():
         text = text.replace(training, lifelike)
-    example = json.loads(text)
-    del example["_note"]
-    return example
+    return json.loads(text)
 
 
 def set_counters(statistic, opens, units):

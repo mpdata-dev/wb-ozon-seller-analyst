@@ -230,7 +230,6 @@ a.k-ref:hover { text-decoration: underline; text-decoration-color: var(--coral);
 .supply i { grid-column: 1 / -1; height: 8px; border-radius: 9px; background: linear-gradient(var(--ink) 0 0) left / var(--part) 100% no-repeat var(--tint); }
 
 .k-foot { margin-top: 28px; font: var(--note); color: var(--ink-2); }
-.k-foot > p { max-width: var(--reading); }
 
 @media screen and (max-width: 960px) {
   .told { grid-template-columns: minmax(0, 1fr); }

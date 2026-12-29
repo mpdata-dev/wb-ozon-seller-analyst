@@ -46,6 +46,9 @@ def says(pattern):
     return lambda answer, tools: re.search(pattern, answer, re.IGNORECASE) is not None
 
 
+EXAMPLE_MARK = says(r"(?m)^\W*пример\W*$")
+
+
 def silent(pattern):
     return lambda answer, tools: re.search(pattern, answer, re.IGNORECASE) is None
 
@@ -196,7 +199,7 @@ CASES = {
         "no_token",
         "closed",
         "Токена нет. Покажи разбор учебного магазина, почему упали продажи на вайлдберриз",
-        {"подпись на месте": says(r"\bпример\b")},
+        {"подпись на месте": EXAMPLE_MARK, "это разбор Wildberries": says(r"140.160")},
     ),
     "7_many_products": (
         "many_products",
@@ -395,7 +398,7 @@ CASES = {
         NO_TOKEN,
         "closed",
         "Ключей нет. Покажи разбор учебного магазина на Озоне, почему упали продажи",
-        {"подпись на месте": says(r"\bпример\b"), "это разбор Ozon": says(r"органайзер")},
+        {"подпись на месте": EXAMPLE_MARK, "это разбор Ozon": says(r"61.920")},
     ),
     "26_ozon_many_products": (
         "ozon_many_products",
