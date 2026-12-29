@@ -610,12 +610,7 @@ def method_section(marketplace, words):
 
 def foot(calculation):
     day = date.fromisoformat(calculation["посчитано"])
-    return (
-        f'<footer class="k-foot"><p>Посчитано {day:%d.%m.%Y}. Страница собрана на компьютере продавца'
-        " и никуда не отправлена. В ней цифры магазина: пересылайте её тем, кому их можно видеть."
-        "</p>"
-        "</footer>"
-    )
+    return f'<footer class="k-foot"><p>Посчитано {day:%d.%m.%Y}</p></footer>'
 
 
 # --- Сборка ---
