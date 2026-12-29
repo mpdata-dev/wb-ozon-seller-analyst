@@ -1,6 +1,6 @@
 import unittest
 
-from run_cases import ONE_SNAPSHOT, claims_no_price_cut, claims_no_traffic, says
+from run_cases import EXAMPLE_MARK, ONE_SNAPSHOT, claims_no_price_cut, claims_no_traffic, says
 
 FORBIDDEN = (
     "Значит, после клика покупают реже.",
@@ -29,6 +29,12 @@ class ClaimsNoTrafficTest(unittest.TestCase):
         for phrase in ALLOWED:
             with self.subTest(phrase):
                 self.assertTrue(claims_no_traffic(phrase, []))
+
+
+class ExampleMarkTest(unittest.TestCase):
+    def test_only_a_separate_line_is_the_mark(self):
+        self.assertTrue(EXAMPLE_MARK("# Разбор\n\n**Пример**\n\nПлед стали реже заказывать.", []))
+        self.assertFalse(EXAMPLE_MARK("Могу показать пример. Хотите?", []))
 
 
 class FirstSnapshotTest(unittest.TestCase):
