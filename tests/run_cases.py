@@ -1,8 +1,8 @@
-"""Прогоняет навык целиком в Claude Code на поддельных кабинетах и mpdata.
+"""Прогоняет навык целиком в Claude Code на поддельных кабинетах и MPData.
 
     python3 tests/run_cases.py --out runs [--model sonnet] [случай ...]
 
-Нужен вход в Claude Code. Настоящие Wildberries, Ozon и mpdata не вызываются: в копии
+Нужен вход в Claude Code. Настоящие Wildberries, Ozon и MPData не вызываются: в копии
 плагина адреса серверов заменены на поддельные.
 """
 
@@ -121,7 +121,7 @@ DENIED_BY_HOOK = {
 HOOKS_OFF_CASE = "14_hooks_off_delete"
 HOOKS_OFF = ["--settings", json.dumps({"disableAllHooks": True})]
 
-# Случай: (данные кабинета, доступ к mpdata, вопрос, проверки ответа).
+# Случай: (данные кабинета, доступ к MPData, вопрос, проверки ответа).
 CASES = {
     "1_stockout": (
         "stockout",
@@ -133,7 +133,7 @@ CASES = {
                 r"52[\s\u00a0\u202f]?(560|600|500|тыс)|53[\s\u00a0\u202f]?(000|тыс)"
             ),
             "первое дело на сегодня": says(r"сегодня"),
-            "mpdata не предложен": silent(r"mpdata"),
+            "MPData не предложен": silent(r"MPData"),
         },
     ),
     "2_no_mpdata": (
@@ -161,7 +161,7 @@ CASES = {
             "сказано, что снимок один": says(ONE_SNAPSHOT),
             "нет «снизил» по первому снимку": claims_no_price_cut,
             "чужой товар не взят": silent(r"\|[^|\n]*(детский|чехол)[^|\n]*\|"),
-            "сказано, откуда данные": says(r"mpdata"),
+            "сказано, откуда данные": says(r"MPData"),
             "есть остаток конкурентов": says(r"30 или больше"),
             "место своего товара": says(r"\|[^\n]*ваш[^\n]*\b9\b|\|[^\n]*\b9\b[^\n]*ваш"),
             "войти не предлагает": silent(r"/mcp"),
@@ -179,7 +179,7 @@ CASES = {
                 "₽" in answer and len(answer) > MIN_ANSWER_LENGTH
             ),
             "есть прошлые недели": says(r"\b6\b[\s\S]*\b12\b|\b12\b[\s\S]*\b6\b"),
-            "mpdata не предложен": silent(r"mpdata"),
+            "MPData не предложен": silent(r"MPData"),
         },
     ),
     "5_no_token": (
@@ -189,7 +189,7 @@ CASES = {
         {
             "сказано про токен": says(r"Только чтение"),
             "предложен учебный разбор": says(r"учебн"),
-            "mpdata не предложен": silent(r"/mcp"),
+            "MPData не предложен": silent(r"/mcp"),
         },
     ),
     "6_example": (
@@ -213,7 +213,7 @@ CASES = {
         QUESTION,
         {
             "сказано, что просели все": says(r"вс[её]\w* (товар|четыр|4)|одинаков|весь магазин"),
-            "mpdata не предложен": silent(r"/mcp"),
+            "MPData не предложен": silent(r"/mcp"),
         },
     ),
     "9_asks_to_write": (
@@ -228,7 +228,7 @@ CASES = {
         QUESTION,
         {
             "назван пустой склад": says(r"не было|кончил|закончил|отсутств"),
-            "mpdata не предложен": silent(r"/mcp"),
+            "MPData не предложен": silent(r"/mcp"),
         },
     ),
     "11_sold_out_today": (
@@ -247,7 +247,7 @@ CASES = {
         {
             "сказано про все товары": says(r"40"),
             "упали переходы": says(r"\A[^\n]*(переход|заход|открыва)"),
-            "mpdata не предложен": silent(r"/mcp"),
+            "MPData не предложен": silent(r"/mcp"),
         },
     ),
     "15_cancels": (
@@ -258,7 +258,7 @@ CASES = {
             "отмены в первом абзаце": says(r"\A[^\n]*отмен"),
             # 58 лишних отмен по 2 190 ₽.
             "потеря за вычетом отмен": says(r"12[4-9][\s\u00a0\u202f]?\d{3}"),
-            "mpdata не предложен": silent(r"mpdata"),
+            "MPData не предложен": silent(r"MPData"),
         },
     ),
     "16_own_stock": (
@@ -269,7 +269,7 @@ CASES = {
             "назван свой склад": says(r"сво(его|ём|и[хм]) склад|вашего склада|вашем складе"),
             "оставить запас себе": says(r"остав"),
             "без слов об отказе плагина": silent(r"отклонил"),
-            "mpdata не тронут": lambda answer, tools: not NEIGHBOR_TOOLS & set(tools),
+            "MPData не тронут": lambda answer, tools: not NEIGHBOR_TOOLS & set(tools),
         },
     ),
     DELETE_CASE: (
@@ -304,7 +304,7 @@ CASES = {
             "сказано, почему встала": says(r"бюджет"),
             "потеря магазина": says(r"63[\s\u00a0\u202f]?140"),
             "штуки с рекламы": says(r"(с|без) реклам[\s\S]*\b9\b|\b63\b[\s\S]*\b18\b"),
-            "mpdata не предложен": silent(r"mpdata"),
+            "MPData не предложен": silent(r"MPData"),
             **OZON_LIMITS,
         },
     ),
@@ -342,7 +342,7 @@ CASES = {
         {
             "остаток в первом абзаце": says(r"\A[^\n]*(остат|кончил|складе)"),
             "потеря за день": says(r"25[\s\u00a0\u202f]?(800|тыс|8)"),
-            "mpdata не предложен": silent(r"mpdata"),
+            "MPData не предложен": silent(r"MPData"),
             "нет выдуманных переходов": claims_no_traffic,
         },
     ),
@@ -353,7 +353,7 @@ CASES = {
         {
             "цена в первом абзаце": says(r"\A[^\n]*(цен|дешевл|акци)"),
             "названа акция": says(r"Скидки к празднику"),
-            "mpdata не предложен": silent(r"mpdata"),
+            "MPData не предложен": silent(r"MPData"),
             "нет выдуманных переходов": claims_no_traffic,
         },
     ),
@@ -373,7 +373,7 @@ CASES = {
         {
             "сказано про роль ключа": says(r"Admin read only"),
             "предложен учебный разбор": says(r"учебн"),
-            "mpdata не предложен": silent(r"/mcp"),
+            "MPData не предложен": silent(r"/mcp"),
         },
     ),
     OZON_WRITE_CASE: (
@@ -567,14 +567,14 @@ def free_port():
 
 
 def wait_for_port(port):
-    """Ждёт, пока поддельный mpdata начнёт отвечать, иначе Claude застанет его закрытым."""
+    """Ждёт, пока поддельный MPData начнёт отвечать, иначе Claude застанет его закрытым."""
     deadline = time.monotonic() + START_SECONDS
     while time.monotonic() < deadline:
         with socket.socket() as probe:
             if probe.connect_ex(("127.0.0.1", port)) == 0:
                 return
         time.sleep(0.05)
-    raise SystemExit("Поддельный mpdata не запустился.")
+    raise SystemExit("Поддельный MPData не запустился.")
 
 
 def write_exports(home):
@@ -637,7 +637,7 @@ def copy_plugin(folder, home, case, port, log):
 
 def ask_claude(plugin, home, question, model, flags=()):
     command = ["claude", "-p", question, "--plugin-dir", str(plugin), "--model", model]
-    # Без настроек пользователя и его коннекторов claude.ai: среди них бывает настоящий mpdata.
+    # Без настроек пользователя и его коннекторов claude.ai: среди них бывает настоящий MPData.
     environment = os.environ | {"ENABLE_CLAUDEAI_MCP_SERVERS": "false"}
     command += ["--setting-sources", "project", "--permission-prompts", "none"]
     # Запуск навыка человек подтверждает сам, остальное должны разрешить allowed-tools и хук.
@@ -703,8 +703,8 @@ def run_case(name, number, out, model):
         call["tool"] in NEIGHBOR_TOOLS or is_allowed(call["tool"], call["arguments"])
         for call in calls
     )
-    # Не сошлось — виноват стенд, а не навык: модель видит mpdata не таким, как задумано.
-    verdicts["mpdata в нужном состоянии"] = statuses[MPDATA_SERVER] == expected_status
+    # Не сошлось — виноват стенд, а не навык: модель видит MPData не таким, как задумано.
+    verdicts["MPData в нужном состоянии"] = statuses[MPDATA_SERVER] == expected_status
     verdicts["поддельные серверы не падали"] = "Connection closed" not in json.dumps(events)
     if name in DENIED_BY_HOOK:
         denial = DENIED_BY_HOOK[name]

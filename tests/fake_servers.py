@@ -1,10 +1,10 @@
-"""Поддельные кабинеты Wildberries и Ozon и mpdata для прогона навыка целиком.
+"""Поддельные кабинеты Wildberries и Ozon и MPData для прогона навыка целиком.
 
     python3 tests/fake_servers.py wildberries --case stockout --log calls.jsonl
     python3 tests/fake_servers.py ozon --case ozon_ads_stopped --log calls.jsonl
     python3 tests/fake_servers.py mpdata --port 8765 --access open --log calls.jsonl
 
-Имена и схемы инструментов сняты с marketplaces-mcp-ru 0.10.0 и с mpdata.
+Имена и схемы инструментов сняты с marketplaces-mcp-ru 0.10.0 и с MPData.
 Данные берутся из examples/input и меняются под случай.
 """
 
@@ -619,14 +619,14 @@ class OzonAds:
 
 
 def problem(status, code, detail, **extra):
-    """Ошибка mpdata 7.0.0: тело HTTP-ответа."""
+    """Ошибка MPData 7.0.0: тело HTTP-ответа."""
     link = f"https://mpdata.dev/docs/errors#{code}"
     body = {"type": link, "status": status, "code": code, "detail": detail, "credits_charged": 0}
     return body | extra
 
 
 class Neighbors:
-    """Отвечает на вызовы mpdata выдачей из учебного примера."""
+    """Отвечает на вызовы MPData выдачей из учебного примера."""
 
     def __init__(self, access):
         self.access = access
@@ -662,7 +662,7 @@ class Neighbors:
                 for row in found:
                     row["image_urls"] = [FAKE_PHOTO.format(row["id"])]
             return {"products": found, "errors": errors, "not_read": [], "meta": listing["meta"]}
-        return problem(422, "invalid_request", f"Поддельный mpdata не знает инструмент {name}")
+        return problem(422, "invalid_request", f"Поддельный MPData не знает инструмент {name}")
 
 
 MPDATA = "mpdata"
@@ -712,7 +712,7 @@ def serve_stdio(respond):
 
 
 def login_metadata(path, port):
-    """Описание входа через браузер, как у настоящего mpdata."""
+    """Описание входа через браузер, как у настоящего MPData."""
     site = f"http://127.0.0.1:{port}"
     if "oauth-protected-resource" in path:
         return {"resource": f"{site}/mcp", "authorization_servers": [site]}

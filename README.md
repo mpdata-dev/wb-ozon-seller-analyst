@@ -115,8 +115,8 @@ claude plugin install seller-analyst --marketplace mpdata-dev/wb-ozon-seller-ana
 | Что | Как |
 |---|---|
 | Реклама Ozon | На странице ключей Ozon откройте «Performance API», нажмите на сервисный аккаунт и добавьте ключ |
-| Цены конкурентов | Наберите `/mcp`, выберите `mpdata` и войдите в браузере. Данные даёт наш сервис [mpdata](https://mpdata.dev/?utm_source=github&utm_medium=readme&utm_content=wb-ozon-seller-analyst). Бесплатно 1 000 кредитов в месяц, без карты. Со второго разбора видно, кто из конкурентов сменил цену |
-| Отчёт, который можно переслать | После разбора напишите «сделай отчёт». Если вы вошли в mpdata, в нём будут фото: 1 кредит за товар, не больше 8 |
+| Цены конкурентов | Наберите `/mcp`, выберите `mpdata` и войдите в браузере. Данные даёт наш сервис [MPData](https://mpdata.dev/?utm_source=github&utm_medium=readme&utm_content=wb-ozon-seller-analyst). Бесплатно 1 000 кредитов в месяц, без карты. Со второго разбора видно, кто из конкурентов сменил цену |
+| Отчёт, который можно переслать | После разбора напишите «сделай отчёт». Если вы вошли в MPData, в нём будут фото: 1 кредит за товар, не больше 8 |
 
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/page-phone-dark.png">
@@ -158,7 +158,7 @@ claude plugin install seller-analyst --marketplace mpdata-dev/wb-ozon-seller-ana
 |---|---|
 | Claude | Названия товаров и цифры из кабинета. Токен и ключи он не видит |
 | Wildberries и Ozon | Запросы с вашими ключами. Их отправляет открытая программа [marketplaces-mcp-ru](docs/safety.md), её автор Илья Утов |
-| mpdata | Поисковый запрос и артикулы |
+| MPData | Поисковый запрос и артикулы |
 
 Если случайно прислали токен в чат, отзовите его в кабинете и выпустите новый.
 
@@ -173,7 +173,7 @@ claude plugin install seller-analyst --marketplace mpdata-dev/wb-ozon-seller-ana
 
 Сам плагин бесплатный. За Claude Code вы платите Anthropic: по подписке или по цене API.
 
-1 000 бесплатных кредитов mpdata в месяц хватает примерно на 160 сравнений с конкурентами на Ozon. Без кредитов плагин разбирает магазин по данным кабинета. Нужно больше сравнений, есть [тарифы](https://mpdata.dev/pricing?utm_source=github&utm_medium=readme&utm_content=wb-ozon-seller-analyst).
+1 000 бесплатных кредитов MPData в месяц хватает примерно на 160 сравнений с конкурентами на Ozon. Без кредитов плагин разбирает магазин по данным кабинета. Нужно больше сравнений, есть [тарифы](https://mpdata.dev/pricing?utm_source=github&utm_medium=readme&utm_content=wb-ozon-seller-analyst).
 
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/end-phone-dark.png">
