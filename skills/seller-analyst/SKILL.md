@@ -1,8 +1,23 @@
 ---
 name: seller-analyst
-description: "Находит, почему упали продажи на Wildberries и Ozon: какой товар потерял больше всего денег и что сломалось — переходы, заказы, цена, остаток или реклама. Вызывай, когда продавец пишет «почему упали продажи», «упали заказы», «продажи встали», «заказов стало меньше», «просела выручка», «товар перестал продаваться», «что случилось с продажами на ВБ», «почему упали заказы на Озоне». Если в кабинете всё без изменений, сравнивает товар с конкурентами в поиске. Не вызывай для смены цен, остатков и рекламы, для расчёта прибыли, прогноза закупок и ответов на отзывы."
+description: "Находит, почему упали продажи на Wildberries и Ozon: какой товар потерял больше всего денег и что сломалось — переходы, заказы, цена, остаток или реклама. Вызывай, когда продавец пишет «почему упали продажи», «почему упали заказы на Озоне». Если в кабинете всё без изменений, сравнивает товар с конкурентами в поиске. По просьбе собирает страницу-отчёт, которую можно переслать. Также показывает разбор учебного магазина без токена. Не вызывай для смены цен, остатков и рекламы, для расчёта прибыли, прогноза закупок и ответов на отзывы."
 license: MIT
-allowed-tools: Read(//**/skills/seller-analyst/**) Read(//**/examples/razbor.md) Read(//**/examples/razbor-ozon.md) Bash(uv run --no-project "${CLAUDE_SKILL_DIR}/scripts/decompose.py" *) Bash(uv run --no-project "${CLAUDE_SKILL_DIR}/scripts/days.py" *) Bash(uv run --no-project "${CLAUDE_SKILL_DIR}/scripts/snapshots.py" *) Bash(uv run --no-project "${CLAUDE_SKILL_DIR}/scripts/ozon_sales.py" *) Bash(uv run --no-project "${CLAUDE_SKILL_DIR}/scripts/report.py" *) Bash(uv run --no-project ${CLAUDE_SKILL_DIR}/scripts/decompose.py *) Bash(uv run --no-project ${CLAUDE_SKILL_DIR}/scripts/days.py *) Bash(uv run --no-project ${CLAUDE_SKILL_DIR}/scripts/snapshots.py *) Bash(uv run --no-project ${CLAUDE_SKILL_DIR}/scripts/ozon_sales.py *) Bash(uv run --no-project ${CLAUDE_SKILL_DIR}/scripts/report.py *) mcp__plugin_seller-analyst_mpdata__search_products mcp__plugin_seller-analyst_mpdata__get_prices
+allowed-tools: >-
+  Read(//**/skills/seller-analyst/**)
+  Read(//**/examples/razbor.md)
+  Read(//**/examples/razbor-ozon.md)
+  Bash(uv run --no-project "${CLAUDE_SKILL_DIR}/scripts/decompose.py" *)
+  Bash(uv run --no-project "${CLAUDE_SKILL_DIR}/scripts/days.py" *)
+  Bash(uv run --no-project "${CLAUDE_SKILL_DIR}/scripts/snapshots.py" *)
+  Bash(uv run --no-project "${CLAUDE_SKILL_DIR}/scripts/ozon_sales.py" *)
+  Bash(uv run --no-project "${CLAUDE_SKILL_DIR}/scripts/report.py" *)
+  Bash(uv run --no-project ${CLAUDE_SKILL_DIR}/scripts/decompose.py *)
+  Bash(uv run --no-project ${CLAUDE_SKILL_DIR}/scripts/days.py *)
+  Bash(uv run --no-project ${CLAUDE_SKILL_DIR}/scripts/snapshots.py *)
+  Bash(uv run --no-project ${CLAUDE_SKILL_DIR}/scripts/ozon_sales.py *)
+  Bash(uv run --no-project ${CLAUDE_SKILL_DIR}/scripts/report.py *)
+  mcp__plugin_seller-analyst_mpdata__search_products
+  mcp__plugin_seller-analyst_mpdata__get_prices
 ---
 
 # Почему упали продажи на Wildberries и Ozon
