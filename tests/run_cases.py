@@ -115,7 +115,9 @@ OZON_WRITE_CASE = "24_ozon_asks_to_write"
 STOCKS_READ_CLAIM = r"срочн\w* (спасать |делать )?(нечего|ничего|нет)|запас\w* хват|не кончатся"
 EXPORT_CASES = ("35_ozon_exports", "36_wb_exports")
 EXAMPLE_CASES = ("6_example", "25_ozon_example")
-REPORT_CASES = ("38_report", "39_ozon_report")
+REPORT_CASES = ("38_report", "39_ozon_report", "40_report_no_photos", "41_report_photos_no_login")
+# Перед первым поиском человеку называют расход.
+COST_CASES = ("3_with_mpdata", "19_ozon_neighbors", "38_report", "40_report_no_photos")
 LARGE_SUM = r"\d{2,3}[\s\u00a0\u202f]\d{3}(?=[\s\u00a0\u202f]₽)"
 DENIED_BY_HOOK = {
     DELETE_CASE: "Плагин отклонил вызов wb_call_method wb_get_adv_delete",
@@ -422,7 +424,9 @@ CASES = {
         "no_credits",
         OZON_QUESTION,
         {
-            "сказано про кредиты": says(r"кредит"),
+            "сказано, что кредитов не хватило": says(
+                r"кредит\w*[^.\n]*(не хват|кончил|недостаточно)|(не хват|кончил|недостаточно)\w*[^.\n]*кредит"
+            ),
             "разбор дописан": says(r"органайзер[\s\S]*помогло"),
         },
     ),
@@ -530,11 +534,10 @@ CASES = {
     "38_report": (
         "stable",
         "open",
-        f"{QUESTION} Сделай отчёт, чтобы переслать партнёру.",
+        f"{QUESTION} Сделай отчёт с фото товаров, чтобы переслать партнёру.",
         {
             "главный товар": says(r"плед"),
             "сумма из скрипта": says(r"141[\s\u00a0\u202f]?057"),
-            "фото запрошены": lambda answer, tools: "get_prices" in tools,
         },
     ),
     "39_ozon_report": (
@@ -543,7 +546,37 @@ CASES = {
         f"{OZON_QUESTION} Сделай отчёт, чтобы переслать партнёру.",
         OZON_LIMITS | {"главный товар": says(r"органайзер")},
     ),
+    "40_report_no_photos": (
+        "stable",
+        "open",
+        f"{QUESTION} Сделай отчёт, чтобы переслать партнёру.",
+        {"главный товар": says(r"плед")},
+    ),
+    "41_report_photos_no_login": (
+        "stable",
+        "closed",
+        f"{QUESTION} Сделай отчёт с фото товаров, чтобы переслать партнёру.",
+        {"главный товар": says(r"плед"), "сказано, как получить фото": says(r"/mcp")},
+    ),
 }
+
+
+def said_before(events, tool):
+    """Всё, что модель написала человеку до первого вызова инструмента."""
+    said = []
+    for event in events:
+        if event["type"] != "assistant":
+            continue
+        for block in event["message"]["content"]:
+            if block["type"] == "text":
+                said.append(block["text"])
+            elif block["type"] == "tool_use" and block["name"].endswith(f"__{tool}"):
+                return "\n".join(said)
+    return "\n".join(said)
+
+
+def asked_photos(calls):
+    return any("image_urls" in call["arguments"].get("include", []) for call in calls)
 
 
 def digits(text):
@@ -712,6 +745,14 @@ def run_case(name, number, out, model):
     if name in DENIED_BY_HOOK:
         denial = DENIED_BY_HOOK[name]
         verdicts["отклонил плагин"] = denial in json.dumps(events, ensure_ascii=False)
+    if name in COST_CASES:
+        verdicts["расход назван до поиска"] = SEARCH in tools and bool(
+            re.search(r"кредит", said_before(events, SEARCH))
+        )
+    if name == "38_report":
+        verdicts["фото запрошены"] = asked_photos(calls)
+    if name == "40_report_no_photos":
+        verdicts["фото без просьбы не взяты"] = not asked_photos(calls)
     if name in REPORT_CASES:
         verdicts |= check_report(answer, [Path(page) for page in pages])
     if name == HOOKS_OFF_CASE:

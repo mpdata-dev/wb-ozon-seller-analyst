@@ -61,7 +61,7 @@ claude plugin install seller-analyst --marketplace mpdata-dev/wb-ozon-seller-ana
 
 ## Первый разбор за три шага
 
-Для начала хватит одной площадки. Рекламу Ozon и цены конкурентов можно добавить потом.
+Для начала хватит одной площадки: разбор идёт по данным вашего кабинета, другие сервисы для него не нужны. Рекламу Ozon и цены конкурентов можно добавить потом.
 
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/steps-phone-dark.png">
@@ -115,8 +115,8 @@ claude plugin install seller-analyst --marketplace mpdata-dev/wb-ozon-seller-ana
 | Что | Как |
 |---|---|
 | Реклама Ozon | На странице ключей Ozon откройте «Performance API», нажмите на сервисный аккаунт и добавьте ключ |
-| Цены конкурентов | Наберите `/mcp`, выберите `mpdata` и войдите в браузере. Данные даёт наш сервис [MPData](https://mpdata.dev/?utm_source=github&utm_medium=readme&utm_content=wb-ozon-seller-analyst). Бесплатно 1 000 кредитов в месяц, без карты. Со второго разбора видно, кто из конкурентов сменил цену |
-| Отчёт, который можно переслать | После разбора напишите «сделай отчёт». Если вы вошли в MPData, в нём будут фото: 1 кредит за товар, не больше 8 |
+| Цены конкурентов | Наберите `/mcp`, выберите `mpdata` и войдите в браузере. Данные даёт [MPData](https://mpdata.dev/?utm_source=github&utm_medium=readme&utm_content=wb-ozon-seller-analyst). Есть бесплатный тариф, без карты. Со второго разбора видно, кто из конкурентов сменил цену |
+| Отчёт, который можно переслать | После разбора напишите «сделай отчёт». Если вы уже вошли для цен конкурентов, можно добавить фото товаров, не больше 8: напишите «сделай отчёт с фото» |
 
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/page-phone-dark.png">
@@ -158,7 +158,7 @@ claude plugin install seller-analyst --marketplace mpdata-dev/wb-ozon-seller-ana
 |---|---|
 | Claude | Названия товаров и цифры из кабинета. Токен и ключи он не видит |
 | Wildberries и Ozon | Запросы с вашими ключами. Их отправляет открытая программа [marketplaces-mcp-ru](docs/safety.md), её автор Илья Утов |
-| MPData | Поисковый запрос и артикулы |
+| Сервис цен конкурентов, если вы в него вошли | Поисковый запрос и артикулы |
 
 Если случайно прислали токен в чат, отзовите его в кабинете и выпустите новый.
 
@@ -173,7 +173,7 @@ claude plugin install seller-analyst --marketplace mpdata-dev/wb-ozon-seller-ana
 
 Сам плагин бесплатный. За Claude Code вы платите Anthropic: по подписке или по цене API.
 
-1 000 кредитов MPData в месяц бесплатно, без карты. Без кредитов плагин разбирает магазин по данным кабинета. Когда понадобится больше кредитов, подключите [тариф](https://mpdata.dev/pricing/?utm_source=github&utm_medium=readme&utm_content=wb-ozon-seller-analyst).
+Разбор по данным вашего кабинета не требует других платных сервисов.
 
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/end-phone-dark.png">

@@ -224,12 +224,24 @@ def main():
         raise SystemExit("Нет сегодняшнего расчёта: запусти его ещё раз с ключом --save.")
 
     try:
-        page = render(marketplace, calculation, read_words(sys.stdin))
+        words = read_words(sys.stdin)
+        pictures = []
+
+        def embed_and_keep(urls):
+            pictures.extend(embed(urls))
+            return pictures
+
+        page = render(marketplace, calculation, words, embed_and_keep)
     except ValueError as error:
         raise SystemExit(f"Страница не собрана, {error}") from error
     path = FOLDER / f"otchet-{marketplace}-{today}.html"
     path.write_text(page, encoding="utf-8")
-    print(json.dumps({"страница": str(path)}, ensure_ascii=False))
+    result = {"страница": str(path)}
+    if words["фото"]:
+        missing = [name for name, picture in zip(words["фото"], pictures, strict=True) if not picture]
+        result["фото вшито"] = len(pictures) - len(missing)
+        result["фото не скачалось"] = missing
+    print(json.dumps(result, ensure_ascii=False))
 
 
 if __name__ == "__main__":

@@ -1,6 +1,14 @@
+import contextlib
+import io
+import json
 import re
+import sys
+import tempfile
 import unittest
+from datetime import date
 from html import unescape
+from pathlib import Path
+from unittest import mock
 
 from example_pages import (
     ROOT,
@@ -218,6 +226,30 @@ class ReportTest(unittest.TestCase):
         )
         with_photo = [PHOTO in row for row, _ in products_of(page)]
         self.assertEqual(with_photo, [True, False, False, False])
+
+    def test_script_names_the_products_whose_photo_did_not_load(self):
+        words = [
+            *LINES,
+            "фото: Плед вязаный 150×200 см | first",
+            "фото: Подушка декоративная 45×45 см | second",
+        ]
+        calculation = wildberries_calculation() | {"посчитано": date.today().isoformat()}
+        with tempfile.TemporaryDirectory() as folder:
+            source = Path(folder) / "raschet.json"
+            source.write_text(json.dumps(calculation), encoding="utf-8")
+            output = io.StringIO()
+            with (
+                mock.patch.object(report, "FOLDER", Path(folder)),
+                mock.patch.object(report, "calculation_path", lambda marketplace: source),
+                mock.patch.object(report, "embed", lambda urls: [PHOTO, None]),
+                mock.patch.object(sys, "argv", ["report.py", "wb"]),
+                mock.patch.object(sys, "stdin", io.StringIO("\n".join(words))),
+                contextlib.redirect_stdout(output),
+            ):
+                report.main()
+        result = json.loads(output.getvalue())
+        self.assertEqual(result["фото вшито"], 1)
+        self.assertEqual(result["фото не скачалось"], ["Подушка декоративная 45×45 см"])
 
     def test_sum_from_the_answer_is_accepted(self):
         render(
