@@ -1,7 +1,7 @@
 {
   "name": "wb-ozon-seller-analyst",
   "description": "Бесплатные помощники для продавцов на Wildberries и Ozon",
-  "owner": { "name": "MPData", "url": "https://mpdata.dev" },
+  "owner": { "name": "MPData", "url": "https://mpdata.dev/?utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=wb-ozon-seller-analyst" },
   "plugins": [
     {
       "name": "seller-analyst",
