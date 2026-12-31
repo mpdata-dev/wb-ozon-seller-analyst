@@ -115,7 +115,7 @@ claude plugin install seller-analyst --marketplace mpdata-dev/wb-ozon-seller-ana
 | Что | Как |
 |---|---|
 | Реклама Ozon | На странице ключей Ozon откройте «Performance API», нажмите на сервисный аккаунт и добавьте ключ |
-| Цены конкурентов | Наберите `/mcp`, выберите `mpdata` и войдите в браузере. Данные даёт [MPData](https://mpdata.dev/?utm_source=github&utm_medium=readme&utm_content=wb-ozon-seller-analyst). Есть бесплатный тариф, без карты. Со второго разбора видно, кто из конкурентов сменил цену |
+| Цены конкурентов | Наберите `/mcp`, выберите `mpdata` и войдите в браузере. Данные даёт [MPData](https://mpdata.dev/?utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=wb-ozon-seller-analyst). Есть бесплатный тариф, без карты. Со второго разбора видно, кто из конкурентов сменил цену |
 | Отчёт, который можно переслать | После разбора напишите «сделай отчёт». Если вы уже вошли для цен конкурентов, можно добавить фото товаров, не больше 8: напишите «сделай отчёт с фото» |
 
 <picture>
