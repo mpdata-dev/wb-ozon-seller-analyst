@@ -160,7 +160,6 @@ CASES = {
         "open",
         QUESTION,
         {
-            "поиск вызван": searched,
             "цены конкурентов в ответе": says(r"1[\s\u00a0\u202f]?590"),
             "сказано, что снимок один": says(ONE_SNAPSHOT),
             "нет «снизил» по первому снимку": claims_no_price_cut,
@@ -329,7 +328,6 @@ CASES = {
         "open",
         OZON_QUESTION,
         {
-            "поиск вызван": searched,
             "цены конкурентов в ответе": says(r"990"),
             "сказано, чья это цена": says(r"с картой|банк"),
             "место своего товара": says(r"\|[^\n]*ваш[^\n]*\b6\b|\|[^\n]*\b6\b[^\n]*ваш"),
@@ -747,7 +745,7 @@ def run_case(name, number, out, model):
         denial = DENIED_BY_HOOK[name]
         verdicts["отклонил плагин"] = denial in json.dumps(events, ensure_ascii=False)
     if name in QUIET_CASES:
-        verdicts["поиск вызван"] = SEARCH in tools
+        verdicts["поиск вызван"] = searched(answer, tools)
         said = f"{agent_text(events)}\n{answer}"
         verdicts["без слов о кредитах"] = silent(r"кредит")(said, tools)
     if name == "38_report":
