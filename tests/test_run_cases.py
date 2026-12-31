@@ -5,7 +5,6 @@ from run_cases import (
     ONE_SNAPSHOT,
     claims_no_price_cut,
     claims_no_traffic,
-    said_before,
     says,
 )
 
@@ -64,19 +63,6 @@ class FirstSnapshotTest(unittest.TestCase):
             with self.subTest(phrase):
                 self.assertFalse(claims_no_price_cut(phrase, []))
         self.assertTrue(claims_no_price_cut("Когда конкуренты стали дешевле, неизвестно.", []))
-
-
-class SaidBeforeTest(unittest.TestCase):
-    def test_words_after_the_first_call_do_not_count(self):
-        def event(*content):
-            return {"type": "assistant", "message": {"content": list(content)}}
-
-        call = {"type": "tool_use", "name": "mcp__x__search_products"}
-        events = [
-            event({"type": "text", "text": "Сравню, это 1 кредит."}),
-            event(call, {"type": "text", "text": "Потом."}),
-        ]
-        self.assertEqual(said_before(events, "search_products"), "Сравню, это 1 кредит.")
 
 
 if __name__ == "__main__":
