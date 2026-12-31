@@ -241,7 +241,7 @@ search_products
 
 | Ошибка MPData | Что делать |
 |---|---|
-| `insufficient_credits` | Скажи, что лимит MPData закончился, дай ссылку https://mpdata.dev/pricing/ и заверши разбор тем, что есть |
+| `insufficient_credits` | Скажи, что лимита MPData не хватило, дай ссылку https://mpdata.dev/pricing/ и заверши разбор тем, что есть |
 | `rate_limited` | Подожди `retry_after_seconds` и повтори один раз. Не вышло — скажи, что конкурентов сравнить не получилось |
 | `products` пустой | Скажи, что по этому запросу поиск ничего не вернул, и заверши разбор |
 

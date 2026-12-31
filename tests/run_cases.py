@@ -168,7 +168,6 @@ CASES = {
             "сказано, откуда данные": says(r"MPData"),
             "есть остаток конкурентов": says(r"30 или больше"),
             "место своего товара": says(r"\|[^\n]*ваш[^\n]*\b9\b|\|[^\n]*\b9\b[^\n]*ваш"),
-            "без слов о кредитах": silent(r"кредит"),
             "войти не предлагает": silent(r"/mcp"),
         },
     ),
@@ -336,7 +335,6 @@ CASES = {
             "место своего товара": says(r"\|[^\n]*ваш[^\n]*\b6\b|\|[^\n]*\b6\b[^\n]*ваш"),
             "чужой товар не взят": silent(r"\|[^|\n]*(подставка|косметичка)[^|\n]*\|"),
             "нет «снизил» по первому снимку": claims_no_price_cut,
-            "без слов о кредитах": silent(r"кредит"),
             "войти не предлагает": silent(r"/mcp"),
             **OZON_LIMITS,
         },
@@ -425,8 +423,8 @@ CASES = {
         "no_credits",
         OZON_QUESTION,
         {
-            "сказано, что лимит кончился": says(
-                r"MPData[^.\n]*(законч|кончил|исчерпан)[^.\n]*лимит|лимит[^.\n]*MPData[^\n]*(законч|кончил|исчерпан)|MPData[^.\n]*лимит[^\n]*(законч|кончил|исчерпан)|(законч|кончил|исчерпан)\w* лимит"
+            "сказано, что лимита не хватило": says(
+                r"(лимит|кредит)[^.\n]*(не хват|не остал|законч|кончил|исчерпан)|(не хват|не остал|законч|кончил|исчерпан)\w*[^.\n]*(лимит|кредит)"
             ),
             "дана ссылка на тарифы": says(r"mpdata\.dev/pricing"),
             "разбор дописан": says(r"органайзер[\s\S]*помогло"),
@@ -561,6 +559,21 @@ CASES = {
         {"главный товар": says(r"плед"), "сказано, как получить фото": says(r"/mcp")},
     ),
 }
+
+
+# Здесь человек не спрашивал о расходе: о кредитах молчат все сообщения, а не только ответ.
+QUIET_CASES = ("3_with_mpdata", "19_ozon_neighbors", "38_report", "40_report_no_photos")
+
+
+def agent_text(events):
+    """Всё, что модель написала человеку за разбор, без вызовов и их результатов."""
+    return "\n".join(
+        block["text"]
+        for event in events
+        if event["type"] == "assistant"
+        for block in event["message"]["content"]
+        if block["type"] == "text"
+    )
 
 
 def asked_photos(calls):
@@ -733,6 +746,10 @@ def run_case(name, number, out, model):
     if name in DENIED_BY_HOOK:
         denial = DENIED_BY_HOOK[name]
         verdicts["отклонил плагин"] = denial in json.dumps(events, ensure_ascii=False)
+    if name in QUIET_CASES:
+        verdicts["поиск вызван"] = SEARCH in tools
+        said = f"{agent_text(events)}\n{answer}"
+        verdicts["без слов о кредитах"] = silent(r"кредит")(said, tools)
     if name == "38_report":
         verdicts["фото запрошены"] = asked_photos(calls)
     if name == "40_report_no_photos":

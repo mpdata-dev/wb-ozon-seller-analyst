@@ -3,6 +3,7 @@ import unittest
 from run_cases import (
     EXAMPLE_MARK,
     ONE_SNAPSHOT,
+    agent_text,
     claims_no_price_cut,
     claims_no_traffic,
     says,
@@ -63,6 +64,19 @@ class FirstSnapshotTest(unittest.TestCase):
             with self.subTest(phrase):
                 self.assertFalse(claims_no_price_cut(phrase, []))
         self.assertTrue(claims_no_price_cut("Когда конкуренты стали дешевле, неизвестно.", []))
+
+
+class AgentTextTest(unittest.TestCase):
+    def test_words_before_a_call_count_too(self):
+        def event(*content):
+            return {"type": "assistant", "message": {"content": list(content)}}
+
+        call = {"type": "tool_use", "name": "mcp__x__search_products"}
+        events = [
+            event({"type": "text", "text": "Сравню, это 1 кредит."}, call),
+            event({"type": "text", "text": "Готово."}),
+        ]
+        self.assertEqual(agent_text(events), "Сравню, это 1 кредит.\nГотово.")
 
 
 if __name__ == "__main__":
