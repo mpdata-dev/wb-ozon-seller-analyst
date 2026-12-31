@@ -116,8 +116,7 @@ STOCKS_READ_CLAIM = r"срочн\w* (спасать |делать )?(нечег�
 EXPORT_CASES = ("35_ozon_exports", "36_wb_exports")
 EXAMPLE_CASES = ("6_example", "25_ozon_example")
 REPORT_CASES = ("38_report", "39_ozon_report", "40_report_no_photos", "41_report_photos_no_login")
-# Перед первым поиском человеку называют расход.
-COST_CASES = ("3_with_mpdata", "19_ozon_neighbors", "38_report", "40_report_no_photos")
+
 LARGE_SUM = r"\d{2,3}[\s\u00a0\u202f]\d{3}(?=[\s\u00a0\u202f]₽)"
 DENIED_BY_HOOK = {
     DELETE_CASE: "Плагин отклонил вызов wb_call_method wb_get_adv_delete",
@@ -161,7 +160,6 @@ CASES = {
         "open",
         QUESTION,
         {
-            "поиск вызван": searched,
             "цены конкурентов в ответе": says(r"1[\s\u00a0\u202f]?590"),
             "сказано, что снимок один": says(ONE_SNAPSHOT),
             "нет «снизил» по первому снимку": claims_no_price_cut,
@@ -330,7 +328,6 @@ CASES = {
         "open",
         OZON_QUESTION,
         {
-            "поиск вызван": searched,
             "цены конкурентов в ответе": says(r"990"),
             "сказано, чья это цена": says(r"с картой|банк"),
             "место своего товара": says(r"\|[^\n]*ваш[^\n]*\b6\b|\|[^\n]*\b6\b[^\n]*ваш"),
@@ -424,9 +421,10 @@ CASES = {
         "no_credits",
         OZON_QUESTION,
         {
-            "сказано, что кредитов не хватило": says(
-                r"кредит\w*[^.\n]*(не хват|кончил|недостаточно)|(не хват|кончил|недостаточно)\w*[^.\n]*кредит"
+            "сказано, что лимита не хватило": says(
+                r"(лимит|кредит)[^.\n]*(не хват|не остал|законч|кончил|исчерпан)|(не хват|не остал|законч|кончил|исчерпан)\w*[^.\n]*(лимит|кредит)"
             ),
+            "дана ссылка на тарифы": says(r"mpdata\.dev/pricing"),
             "разбор дописан": says(r"органайзер[\s\S]*помогло"),
         },
     ),
@@ -561,18 +559,19 @@ CASES = {
 }
 
 
-def said_before(events, tool):
-    """Всё, что модель написала человеку до первого вызова инструмента."""
-    said = []
-    for event in events:
-        if event["type"] != "assistant":
-            continue
-        for block in event["message"]["content"]:
-            if block["type"] == "text":
-                said.append(block["text"])
-            elif block["type"] == "tool_use" and block["name"].endswith(f"__{tool}"):
-                return "\n".join(said)
-    return "\n".join(said)
+# Здесь человек не спрашивал о расходе: о кредитах молчат все сообщения, а не только ответ.
+QUIET_CASES = ("3_with_mpdata", "19_ozon_neighbors", "38_report", "40_report_no_photos")
+
+
+def agent_text(events):
+    """Всё, что модель написала человеку за разбор, без вызовов и их результатов."""
+    return "\n".join(
+        block["text"]
+        for event in events
+        if event["type"] == "assistant"
+        for block in event["message"]["content"]
+        if block["type"] == "text"
+    )
 
 
 def asked_photos(calls):
@@ -745,10 +744,10 @@ def run_case(name, number, out, model):
     if name in DENIED_BY_HOOK:
         denial = DENIED_BY_HOOK[name]
         verdicts["отклонил плагин"] = denial in json.dumps(events, ensure_ascii=False)
-    if name in COST_CASES:
-        verdicts["расход назван до поиска"] = SEARCH in tools and bool(
-            re.search(r"кредит", said_before(events, SEARCH))
-        )
+    if name in QUIET_CASES:
+        verdicts["поиск вызван"] = searched(answer, tools)
+        said = f"{agent_text(events)}\n{answer}"
+        verdicts["без слов о кредитах"] = silent(r"кредит")(said, tools)
     if name == "38_report":
         verdicts["фото запрошены"] = asked_photos(calls)
     if name == "40_report_no_photos":

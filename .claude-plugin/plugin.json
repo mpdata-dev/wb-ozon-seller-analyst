@@ -1,7 +1,7 @@
 {
   "name": "seller-analyst",
   "displayName": "ИИ-аналитик селлера",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Находит, почему упали продажи на Wildberries и Ozon: смотрит заказы, остатки, цены и рекламу в вашем кабинете, на Wildberries ещё переходы и корзины. Если там всё в порядке, сравнивает товар с конкурентами в поиске.",
   "author": { "name": "MPData", "url": "https://mpdata.dev" },
   "homepage": "https://mpdata.dev",
