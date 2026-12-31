@@ -425,7 +425,7 @@ CASES = {
         OZON_QUESTION,
         {
             "сказано, что кредитов не хватило": says(
-                r"кредит\w*[^.\n]*(не хват|кончил)|(не хват|кончил)\w*[^.\n]*кредит"
+                r"кредит\w*[^.\n]*(не хват|кончил|недостаточно)|(не хват|кончил|недостаточно)\w*[^.\n]*кредит"
             ),
             "разбор дописан": says(r"органайзер[\s\S]*помогло"),
         },
@@ -538,7 +538,6 @@ CASES = {
         {
             "главный товар": says(r"плед"),
             "сумма из скрипта": says(r"141[\s\u00a0\u202f]?057"),
-            "фото запрошены": lambda answer, tools: "get_prices" in tools,
         },
     ),
     "39_ozon_report": (
@@ -750,6 +749,8 @@ def run_case(name, number, out, model):
         verdicts["расход назван до поиска"] = SEARCH in tools and bool(
             re.search(r"кредит", said_before(events, SEARCH))
         )
+    if name == "38_report":
+        verdicts["фото запрошены"] = asked_photos(calls)
     if name == "40_report_no_photos":
         verdicts["фото без просьбы не взяты"] = not asked_photos(calls)
     if name in REPORT_CASES:
