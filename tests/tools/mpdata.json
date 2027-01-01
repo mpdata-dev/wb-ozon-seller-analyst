@@ -129,7 +129,7 @@
  {
   "name": "get_products",
   "title": "Get products",
-  "description": "Product pages by id, 1-5 at once: price for everyone and with a condition, stock, delivery, seller, characteristics, and a short list of the variants. Each id comes back once: in `products`, in `errors` with a reason, or in `not_read`: call again with those. For prices of the variants use get_variants. Costs 3 credits a product returned on Ozon, 1 on Wildberries.",
+  "description": "Product pages by id, 1-5 at once: price for everyone and with a condition, stock, delivery, seller, characteristics, and a short list of the variants. Each id comes back once: in `products`, in `errors` with a reason, or in `not_read`: call again with those. For prices of the variants use get_variants. Costs 2 credits a product returned on Ozon, 1 on Wildberries.",
   "inputSchema": {
    "type": "object",
    "properties": {

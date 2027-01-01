@@ -2,7 +2,7 @@
 
 К Wildberries и Ozon обращается открытая программа [marketplaces-mcp-ru](https://github.com/ilyautov/marketplaces-mcp-ru) версии 0.10.0, её автор Илья Утов. Токен и ключи получает она.
 
-Токен Wildberries выпускайте с доступом «Только чтение», а ключ Ozon с ролью «Admin read only»: с ними менять магазин нельзя.
+Токен Wildberries выпускайте с доступом «Только чтение», а ключ Ozon с ролью «Admin read only».
 
 <details>
 <summary><b>Как плагин защищает от изменений</b></summary>

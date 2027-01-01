@@ -48,17 +48,6 @@ claude plugin install seller-analyst --marketplace mpdata-dev/wb-ozon-seller-ana
   <img src="docs/thread-light.png" width="100%" alt="">
 </picture>
 
-## Плагин ничего не меняет в кабинете
-
-В Claude Code он только читает кабинет. Попытку что-то изменить плагин отклонит. [Как плагин защищает от изменений](docs/safety.md)
-
-<picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/thread-phone-dark.png">
-  <source media="(max-width: 600px)" srcset="docs/thread-phone-light.png">
-  <source media="(prefers-color-scheme: dark)" srcset="docs/thread-dark.png">
-  <img src="docs/thread-light.png" width="100%" alt="">
-</picture>
-
 ## Первый разбор за три шага
 
 Для начала хватит одной площадки: разбор идёт по данным вашего кабинета, другие сервисы для него не нужны. Рекламу Ozon и цены конкурентов можно добавить потом.
@@ -160,8 +149,6 @@ claude plugin install seller-analyst --marketplace mpdata-dev/wb-ozon-seller-ana
 | Wildberries и Ozon | Запросы с вашими ключами. Их отправляет открытая программа [marketplaces-mcp-ru](docs/safety.md), её автор Илья Утов |
 | Сервис цен конкурентов, если вы в него вошли | Поисковый запрос и артикулы |
 
-Если случайно прислали токен в чат, отзовите его в кабинете и выпустите новый.
-
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/thread-phone-dark.png">
   <source media="(max-width: 600px)" srcset="docs/thread-phone-light.png">
@@ -186,6 +173,6 @@ claude plugin install seller-analyst --marketplace mpdata-dev/wb-ozon-seller-ana
 
 Чтобы сводка сама приходила в Telegram каждое утро, возьмите [утреннего аналитика](https://github.com/mpdata-dev/ozon-wildberries-ai-employees).
 
-[Напишите нам](https://github.com/mpdata-dev/wb-ozon-seller-analyst/issues), если нашли ошибку или чего-то не хватило. Токен и ключи не присылайте.
+[Напишите нам](https://github.com/mpdata-dev/wb-ozon-seller-analyst/issues), если нашли ошибку или чего-то не хватило.
 
 [Поставить в Codex](docs/codex.md) · [Удалить](docs/remove.md) · [MIT](LICENSE) · [Сторонние компоненты](THIRD_PARTY.md)
