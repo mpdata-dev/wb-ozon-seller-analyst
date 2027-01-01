@@ -239,7 +239,7 @@ search_products
 
 | Ошибка MPData | Что делать |
 |---|---|
-| `insufficient_credits` | Скажи, что кредиты MPData закончились, дай ссылку, где их докупить, https://app.mpdata.dev/billing?utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=wb-ozon-seller-analyst и заверши разбор тем, что есть |
+| `insufficient_credits` | Скажи «Не хватает кредитов. [Докупить](https://app.mpdata.dev/billing?utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=wb-ozon-seller-analyst)» и заверши разбор тем, что есть |
 | `rate_limited` | Подожди `retry_after_seconds` и повтори один раз. Не вышло — скажи, что конкурентов сравнить не получилось |
 | `products` пустой | Скажи, что по этому запросу поиск ничего не вернул, и заверши разбор |
 

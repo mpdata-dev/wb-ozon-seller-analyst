@@ -171,7 +171,7 @@ search_products
 
 Столбцы: товар, место, цена, остаток, оценка. Своя строка первая. Под таблицей одной фразой объясни, почему своя цена тут не та, что в кабинете: часть скидки даёт WB. И напиши: «Конкуренты: MPData. Туда ушёл только поисковый запрос».
 
-Ошибка `insufficient_credits`: скажи, что кредиты MPData закончились, дай ссылку, где их докупить, https://app.mpdata.dev/billing?utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=wb-ozon-seller-analyst и заверши разбор тем, что есть. Ошибка `rate_limited`: подожди `retry_after_seconds` и повтори один раз. Поиск вернул пустой `products` — так и скажи и заверши разбор.
+Ошибка `insufficient_credits`: скажи «Не хватает кредитов. [Докупить](https://app.mpdata.dev/billing?utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=wb-ozon-seller-analyst)» и заверши разбор тем, что есть. Ошибка `rate_limited`: подожди `retry_after_seconds` и повтори один раз. Поиск вернул пустой `products` — так и скажи и заверши разбор.
 
 ### Снимок
 

@@ -146,7 +146,7 @@ claude plugin install seller-analyst --marketplace mpdata-dev/wb-ozon-seller-ana
 | Куда | Что |
 |---|---|
 | Claude | Названия товаров и цифры из кабинета. Токен и ключи он не видит |
-| Wildberries и Ozon | Запросы с вашими ключами. Их отправляет открытая программа [marketplaces-mcp-ru](docs/safety.md), её автор Илья Утов |
+| Wildberries и Ozon | Запросы с вашими ключами. Их отправляет открытая программа [marketplaces-mcp-ru](https://github.com/ilyautov/marketplaces-mcp-ru), её автор Илья Утов. [Кто получает доступ к кабинету](docs/safety.md) |
 | Сервис цен конкурентов, если вы в него вошли | Поисковый запрос и артикулы |
 
 <picture>

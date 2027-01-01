@@ -636,7 +636,7 @@ class Neighbors:
             detail = (
                 "This call can cost up to 6 credits. Buy credits at https://app.mpdata.dev/billing"
             )
-            extra = {"credits_required": 6, "credits_remaining": 0}
+            extra = {"credits_required": 6, "credits_remaining": 2}
             return problem(402, "insufficient_credits", detail, **extra)
         if self.access == BUSY and self.calls == 1:
             extra = {
